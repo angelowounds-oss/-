@@ -2,20 +2,31 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>단위 변환기 - 길이·무게·넓이·온도</title><meta name="description" content="cm, m, inch, feet, kg, lb, 평, ㎡, 섭씨·화씨 등 자주 쓰는 단위를 바로 변환합니다.">
 <!--hd--><link rel="canonical" href="https://angelowounds-oss.github.io/-/unit.html"><meta property="og:type" content="website"><meta property="og:site_name" content="간편계산기"><meta property="og:title" content="단위 변환기"><meta property="og:description" content="cm, m, inch, feet, kg, lb, 평, ㎡, 섭씨·화씨 등 자주 쓰는 단위를 바로 변환합니다."><meta property="og:url" content="https://angelowounds-oss.github.io/-/unit.html"><meta property="og:image" content="https://angelowounds-oss.github.io/-/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#c8f542"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap"><link rel="alternate" hreflang="ko" href="https://angelowounds-oss.github.io/-/unit.html"><link rel="alternate" hreflang="en" href="https://angelowounds-oss.github.io/-/en/unit.html"><link rel="alternate" hreflang="x-default" href="https://angelowounds-oss.github.io/-/en/unit.html"><!--/hd--><link rel="stylesheet" href="style.css"><!--hm--><script>(function(){try{var m=localStorage.getItem('mode');if(m&&m!=='auto')document.documentElement.setAttribute('data-theme',m)}catch(e){}})()</script><!--/hm--></head><body>
-<header><a href="index.html" class="logo">간편계산기</a><nav><a href="index.html#mz">갓생</a><a href="index.html#play">놀이</a><a href="index.html#student">대학생 필수</a><a href="index.html#all">전체 계산기</a><a href="about.html">소개</a><a href="en/unit.html" lang="en" hreflang="en">English</a></nav></header>
+<header><a href="index.html" class="logo">간편계산기</a><nav><a href="index.html#mz">갓생</a><a href="index.html#play">놀이</a><a href="index.html#student">대학생 필수</a><a href="index.html#courses">코스</a><a href="index.html#all">전체 계산기</a><a href="about.html">소개</a><a href="en/unit.html" lang="en" hreflang="en">English</a></nav></header>
 <main><h1>단위 변환기</h1>
-<div class="ad"><!-- AdSense 승인 후 여기에 광고 코드 삽입 --></div>
 <div class="card"><label for="k">종류</label><select id="k" style="width:100%;padding:10px"></select>
 <label for="v">값</label><input type="number" id="v" value="1" step="any">
 <div class="grid"><div><label for="f">from</label><select id="f" style="width:100%;padding:10px"></select></div>
 <div><label for="t">to</label><select id="t" style="width:100%;padding:10px"></select></div></div>
 <div class="result" id="r"></div></div>
 <h2>자주 쓰는 환산</h2><p>1inch = 2.54cm, 1feet = 30.48cm, 1lb ≈ 0.4536kg, 1근(고기) = 600g, 화씨 = 섭씨 × 1.8 + 32.</p>
-<div class="faq-block"><h2>자주 묻는 질문</h2><h3>1인치는 몇 cm인가요?</h3><p>정확히 2.54cm입니다.</p><h3>화씨를 섭씨로 바꾸는 공식은?</h3><p>섭씨 = (화씨 - 32) ÷ 1.8 입니다.</p></div>
-<div class="ad"><!-- AdSense 승인 후 여기에 광고 코드 삽입 --></div>
-<!--fb--><div class="fb" data-slug="unit"><span class="fbq">이 계산기 어땠나요?</span><button type="button" data-v="up">도움됐어요</button><button type="button" data-v="down">아쉬워요</button><span class="fbt" role="status"></span></div><!--/fb--><h2>관련 계산기</h2><div class="tools"><a href="char-count.html">글자수 세기</a><a href="percent.html">퍼센트 계산기</a><a href="average.html">평균 계산기</a><a href="gpa.html">학점 계산기</a></div>
-</main>
-<footer><span class="note">계산 결과는 참고용이에요. 큰 돈은 꼭 한 번 더 확인! 입력한 값은 서버로 전송되지 않아요.</span><span class="theme" role="group" aria-label="포인트 색 고르기">포인트 색 <button type="button" data-c="#c8f542" aria-label="라임"></button><button type="button" data-c="#ffe14d" aria-label="노랑"></button><button type="button" data-c="#7ee0ff" aria-label="하늘"></button><button type="button" data-c="#ff9ec7" aria-label="핑크"></button></span><button type="button" class="modebtn">화면 자동</button><span class="fl"><a href="about.html">소개</a><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a></span></footer>
+<!--guide--><section class="guide">
+<h2>단위 변환 공식</h2>
+<p>같은 차원의 단위는 기준 단위로 바꿨다가 다시 곱해서 변환해요. 온도만은 기준이 달라서 섭씨로 바꿨다가 다시 계산해요. 온도 변환식: 섭씨 = (화씨 − 32) ÷ 1.8, 켈빈 = 섭씨 + 273.15.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="예시 표"><table><thead><tr><th>입력</th><th>결과</th><th>메모</th></tr></thead><tbody><tr><td>1 inch</td><td>2.54 cm</td><td>1인치 = 2.54cm</td></tr><tr><td>1 feet</td><td>30.48 cm</td><td>1피트 = 12인치</td></tr><tr><td>1 mile</td><td>1.609344 km</td><td>마일</td></tr><tr><td>1 lb</td><td>0.45359237 kg</td><td>파운드</td></tr><tr><td>1 oz</td><td>28.349523 g</td><td>온스</td></tr><tr><td>1 kg</td><td>1.6666667 근(600g)</td><td>고기 1근 = 600g</td></tr><tr><td>1 평</td><td>3.305785 ㎡</td><td>1㎡ ≈ 0.3025평</td></tr><tr><td>100 ℉</td><td>37.777778 ℃</td><td>체온 37.8℃ 부근</td></tr><tr><td>1 ha</td><td>10,000 ㎡</td><td>헥타르</td></tr></tbody></table></div>
+<h2>헷갈리기 쉬운 단위</h2>
+<ul>
+<li><b>근</b>: 시장에서 고기 1근은 600g이에요. 채소는 지방마다 375g 등을 쓰기도 해요.</li>
+<li><b>평</b>: 법정 단위는 ㎡예요. 1평은 400÷121㎡(약 3.305785㎡)이고, 아파트 84㎡는 약 25.4평이에요.</li>
+<li><b>oz</b>: 무게 단위 온스예요. 부피의 액량온스(fl oz, 약 29.57ml)와 달라요.</li>
+<li><b>ton</b>: 여기서는 미터톤(1,000kg)이에요. 미국식 숏톤(약 907kg)과 달라요.</li>
+</ul>
+<h2>정밀도를 확인하세요</h2>
+<p>계산기는 결과를 유효숫자 8자리로 표시해요. 요리·옷 치수처럼 정확한 값이 필요하면 반올림 오차를 감안하고, 계약이나 공사처럼 중요한 값은 기준 단위로 다시 확인하세요. 넓이 환산은 <a href="pyeong.html">평수 계산기</a>, 글자 수는 <a href="char-count.html">글자수 세기</a>, 데이터 용량은 <a href="datasize.html">데이터 용량 변환기</a>에서도 볼 수 있어요.</p>
+<p class="reviewed">작성 기준일: 2026년 12월 · 전문가 검수를 받지 않은 참고용 계산이에요</p>
+</section><!--/guide--><!--fb--><div class="fb" data-slug="unit"><span class="fbq">이 계산기 어땠나요?</span><button type="button" data-v="up">도움됐어요</button><button type="button" data-v="down">아쉬워요</button><span class="fbt" role="status"></span></div><!--/fb--><div class="faq-block"><h2>자주 묻는 질문</h2><h3>1인치는 몇 cm인가요?</h3><p>정확히 2.54cm입니다.</p><h3>화씨를 섭씨로 바꾸는 공식은?</h3><p>섭씨 = (화씨 - 32) ÷ 1.8 입니다.</p><h3>평을 ㎡로 바꾸려면?</h3><p>종류에서 '넓이'를 고르고 평을 ㎡로 선택하세요. 1평은 약 3.305785㎡예요.</p><h3>화씨 100도는 섭씨 몇 도인가요?</h3><p>(100 − 32) ÷ 1.8 = 약 37.78℃예요.</p><h3>고기 1근은 몇 g인가요?</h3><p>시장에서 고기 1근은 600g이에요. '무게'에서 g을 근(600g)으로 선택하세요.</p><h3>파운드·온스도 변환되나요?</h3><p>네. 1lb는 약 0.4536kg, 1oz는 약 28.35g이에요.</p></div>
+<h2>관련 계산기</h2><div class="tools"><a href="char-count.html">글자수 세기</a><a href="percent.html">퍼센트 계산기</a><a href="average.html">평균 계산기</a><a href="gpa.html">학점 계산기</a></div></main>
+<footer><span class="note">계산 결과는 참고용이에요. 큰 돈은 꼭 한 번 더 확인! 입력한 값은 서버로 전송되지 않아요.</span><span class="theme" role="group" aria-label="포인트 색 고르기">포인트 색 <button type="button" data-c="#c8f542" aria-label="라임"></button><button type="button" data-c="#ffe14d" aria-label="노랑"></button><button type="button" data-c="#7ee0ff" aria-label="하늘"></button><button type="button" data-c="#ff9ec7" aria-label="핑크"></button></span><button type="button" class="modebtn">화면 자동</button><span class="fl"><a href="about.html">소개</a><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a><a href="saju-tarot/">사주·타로</a></span></footer>
 <script>const U={길이:{mm:.001,cm:.01,m:1,km:1000,inch:.0254,feet:.3048,mile:1609.344},
 무게:{g:.001,kg:1,ton:1000,oz:.028349523,lb:.45359237,'근(600g)':.6},
 넓이:{'㎡':1,'평':3.305785,'ha':10000,'km²':1e6,'acre':4046.8564},온도:{'섭씨':1,'화씨':1,'켈빈':1}};
@@ -23,7 +34,7 @@ for(const x in U)k.add(new Option(x,x));
 function fill(){f.innerHTML=t.innerHTML='';for(const u in U[k.value]){f.add(new Option(u,u));t.add(new Option(u,u))}if(t.options[1])t.selectedIndex=1;go()}
 function go(){const x=+v.value;let o;if(k.value==='온도'){let c=f.value==='섭씨'?x:f.value==='화씨'?(x-32)/1.8:x-273.15;o=t.value==='섭씨'?c:t.value==='화씨'?c*1.8+32:c+273.15}
 else o=x*U[k.value][f.value]/U[k.value][t.value];r.textContent=+o.toPrecision(8)+' '+t.value}
-[k].forEach(e=>e.onchange=fill);[v,f,t].forEach(e=>e.oninput=go);fill();</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1인치는 몇 cm인가요?", "acceptedAnswer": {"@type": "Answer", "text": "정확히 2.54cm입니다."}}, {"@type": "Question", "name": "화씨를 섭씨로 바꾸는 공식은?", "acceptedAnswer": {"@type": "Answer", "text": "섭씨 = (화씨 - 32) ÷ 1.8 입니다."}}]}</script><!--cj--><script>(function () {
+[k].forEach(e=>e.onchange=fill);[v,f,t].forEach(e=>e.oninput=go);fill();</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1인치는 몇 cm인가요?", "acceptedAnswer": {"@type": "Answer", "text": "정확히 2.54cm입니다."}}, {"@type": "Question", "name": "화씨를 섭씨로 바꾸는 공식은?", "acceptedAnswer": {"@type": "Answer", "text": "섭씨 = (화씨 - 32) ÷ 1.8 입니다."}}, {"@type": "Question", "name": "평을 ㎡로 바꾸려면?", "acceptedAnswer": {"@type": "Answer", "text": "종류에서 '넓이'를 고르고 평을 ㎡로 선택하세요. 1평은 약 3.305785㎡예요."}}, {"@type": "Question", "name": "화씨 100도는 섭씨 몇 도인가요?", "acceptedAnswer": {"@type": "Answer", "text": "(100 − 32) ÷ 1.8 = 약 37.78℃예요."}}, {"@type": "Question", "name": "고기 1근은 몇 g인가요?", "acceptedAnswer": {"@type": "Answer", "text": "시장에서 고기 1근은 600g이에요. '무게'에서 g을 근(600g)으로 선택하세요."}}, {"@type": "Question", "name": "파운드·온스도 변환되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 1lb는 약 0.4536kg, 1oz는 약 28.35g이에요."}}]}</script><!--cj--><script>(function () {
   var doc = document, root = doc.documentElement;
   var $ = function (s, r) { return (r || doc).querySelector(s); };
   var LS = {
@@ -85,7 +96,8 @@ else o=x*U[k.value][f.value]/U[k.value][t.value];r.textContent=+o.toPrecision(8)
   var favs = clean(LS.get('favs' + L.ns, [])), recent = clean(LS.get('recent' + L.ns, []));
   function inFav(s) { return favs.some(function (f) { return f.s === s; }); }
   var h1 = $('main h1');
-  var isTool = !isHome && h1 && $('main .card') && !/^(about|terms|privacy)\.html$/.test(file);
+  var isTool = !isHome && h1 && $('main .card') && !/^(about|terms|privacy|404|course-[a-z0-9-]+|saju-tarot)\.html$/.test(file);
+  var favBtn = null;
   if (isTool) {
     recent = recent.filter(function (r) { return r.s !== file; });
     recent.unshift({ s: file, t: title });
@@ -99,7 +111,9 @@ else o=x*U[k.value][f.value]/U[k.value][t.value];r.textContent=+o.toPrecision(8)
       else favs.unshift({ s: file, t: title });
       LS.set('favs' + L.ns, favs); paint();
     });
-    h1.insertAdjacentElement('afterend', fb);
+    favBtn = fb;
+    var firstCard = $('main .card');
+    if (firstCard) firstCard.insertAdjacentElement('afterend', fb); else h1.insertAdjacentElement('afterend', fb);
   }
   if (isHome) {
     var list = $('#minelist'), box = $('#mine');
@@ -219,7 +233,14 @@ else o=x*U[k.value][f.value]/U[k.value][t.value];r.textContent=+o.toPrecision(8)
     var row = doc.createElement('div'); row.className = 'actions';
     if (!r.querySelector('button')) {
       var sb = doc.createElement('button'); sb.type = 'button'; sb.className = 'sharebtn'; sb.textContent = L.share;
-      sb.addEventListener('click', function () { copy(title + '\n' + bodyText() + '\n' + location.href, sb, L.share); });
+      sb.addEventListener('click', function () {
+        var shareText = title + '\n' + bodyText();
+        if (navigator.share) {
+          navigator.share({ title: title, text: shareText, url: location.href }).catch(function () {});
+        } else {
+          copy(shareText + '\n' + location.href, sb, L.share);
+        }
+      });
       row.appendChild(sb);
     }
     var ib = doc.createElement('button'); ib.type = 'button'; ib.className = 'imgbtn'; ib.textContent = L.mkCard;
@@ -230,6 +251,7 @@ else o=x*U[k.value][f.value]/U[k.value][t.value];r.textContent=+o.toPrecision(8)
     });
     row.appendChild(ib);
     host.insertAdjacentElement('afterend', row);
+    if (favBtn) row.insertAdjacentElement('afterend', favBtn);
     var syncRow = function () { row.hidden = !bodyText().length; };
     syncRow();
     try {
@@ -240,7 +262,106 @@ else o=x*U[k.value][f.value]/U[k.value][t.value];r.textContent=+o.toPrecision(8)
       var note = doc.createElement('p'); note.className = 'sharenote';
       note.textContent = L.shareNote;
       row.insertAdjacentElement('afterend', note);
+      if (favBtn) note.insertAdjacentElement('afterend', favBtn);
     }
+  }
+
+  /* URL hash state for hand-written calculator pages (generated tools handle it themselves) */
+  if (isTool && !doc.body.hasAttribute('data-hashsync')) {
+    var fields = Array.prototype.filter.call(doc.querySelectorAll('main .card input, main .card select, main .card textarea'), function (e) {
+      return e.id && e.type !== 'button' && e.type !== 'submit' && e.type !== 'checkbox' && e.type !== 'radio';
+    });
+    if (fields.length) {
+      var saveHash = function () {
+        var parts = fields.filter(function (e) { return e.value !== ''; }).map(function (e) { return e.id + '=' + encodeURIComponent(e.value); });
+        try { history.replaceState(null, '', '#' + parts.join('&')); } catch (e) {}
+      };
+      var loadHash = function () {
+        try {
+          var h = location.hash.slice(1); if (h.indexOf('=') < 0) return;
+          h.split('&').forEach(function (p) {
+            var kv = p.split('='); var el = doc.getElementById(kv[0]);
+            if (el && fields.indexOf(el) >= 0) {
+              el.value = decodeURIComponent(kv[1] || '');
+              el.dispatchEvent(new Event('input', { bubbles: true }));
+              el.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+          });
+          doc.querySelectorAll('main .card button[onclick]').forEach(function (btn) { try { btn.click(); } catch (e) {} });
+        } catch (e) {}
+      };
+      fields.forEach(function (e) { e.addEventListener('input', saveHash); e.addEventListener('change', saveHash); });
+      loadHash(); window.addEventListener('hashchange', loadHash);
+      var blur = doc.activeElement; if (blur && blur.blur) { try { blur.blur(); } catch (e) {} }
+    }
+  }
+
+  /* one-line result note ("내 결과 한 줄 해설") */
+  function nval(id) { var e = doc.getElementById(id); return e ? +e.value : NaN; }
+  var NOTES = {
+    wage: function () {
+      var r = doc.getElementById('r'); if (!r || !r.textContent) return '';
+      if (/주휴수당 0원/.test(r.textContent)) return '1주 소정근로시간이 15시간 미만이면 주휴수당은 없어요. 15시간 이상이면 주휴시간만큼 더 받을 수 있어요.';
+      return '주휴수당이 포함된 세전 금액이에요. 4대보험·세금을 떼면 실수령은 더 적어요.';
+    },
+    bmi: function () {
+      var h = nval('h'), w = nval('w'); if (!(h > 0 && w > 0)) return '';
+      var b = w / Math.pow(h / 100, 2);
+      if (b < 18.5) return 'BMI ' + b.toFixed(1) + '은 저체중 범위예요. 체중과 영양 상태를 함께 점검해 보세요.';
+      if (b < 23) return 'BMI ' + b.toFixed(1) + '은 정상 범위예요. 근육량이 많으면 BMI가 높게 나올 수 있어요.';
+      if (b < 25) return 'BMI ' + b.toFixed(1) + '은 비만 전단계(과체중)예요. 허리둘레와 체지방률을 함께 보세요.';
+      return 'BMI ' + b.toFixed(1) + '은 ' + (b < 30 ? '1단계' : b < 35 ? '2단계' : '3단계') + ' 비만 범위예요. BMI는 참고 지표이고 건강 상태는 의료진과 상담하세요.';
+    },
+    'char-count': function () {
+      var a = doc.getElementById('a'), d = doc.getElementById('d'); if (!a) return '';
+      var n = +(a.textContent || '0').replace(/[^0-9]/g, ''), bt = d ? +(d.textContent || '0').replace(/[^0-9]/g, '') : 0;
+      var t = n > 1000 ? '공백 포함 1,000자를 넘었어요. 지원 공고 기준(공백 포함/제외)을 확인하세요.' : n >= 500 ? '500~1,000자 구간이에요. 공백 제외 기준이면 숫자가 조금 달라져요.' : (n > 0 ? '500자 미만이에요. 자기소개서 기준이면 아직 여유가 있어요.' : '');
+      if (bt > 90) t += (t ? ' ' : '') + '90바이트를 넘어 LMS로 발송될 수 있어요.';
+      return t;
+    },
+    loan: function () {
+      var p = nval('P'), r = nval('R') / 1200, n = nval('N'); if (!(p > 0 && n >= 1 && r >= 0)) return '';
+      var m = r === 0 ? p / n : p * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+      var ratio = (m * n - p) / p * 100;
+      return ratio > 20 ? '총 이자가 원금의 ' + ratio.toFixed(1) + '%로 20%를 넘어요. 기간을 줄이거나 일부 상환을 검토해 보세요.' : '총 이자는 원금의 ' + ratio.toFixed(1) + '%예요. 중도상환수수료는 중도상환수수료 계산기로 확인하세요.';
+    },
+    netpay: function () {
+      var nt = nval('nt');
+      return nt >= 200000 ? '비과세 식대 월 20만 원을 반영했어요. 이보다 적게 넣었다면 과세 대상 급여가 늘어 세금이 조금 올라가요.' : '비과세 식대는 월 20만 원까지 가능해요. 식대를 따로 받는다면 비과세액을 넣어 보세요.';
+    },
+    severance: function () {
+      var out = doc.getElementById('res'); if (!out || !out.textContent) return '';
+      if (/1년 미만/.test(out.textContent)) return '재직 1년 미만이면 법정 퇴직금 대상이 아니에요.';
+      return '상여금·연차수당은 1년치의 3개월분을 3개월 임금에 더했는지 확인하세요. 퇴직소득세는 별도예요.';
+    },
+    ltv: function () {
+      var p = nval('p'), l = nval('l'), i = nval('i'), d = nval('d'); if (!(p > 0 && i > 0)) return '';
+      var lv = l / p * 100, ds = d / i * 100;
+      if (ds >= 40) return 'DSR이 ' + ds.toFixed(1) + '%로 40% 이상이에요. 다른 대출을 줄이면 추가 대출 여유가 생겨요.';
+      if (lv >= 70) return 'LTV가 ' + lv.toFixed(1) + '%로 70% 이상이에요. 담보 여유와 DSR을 함께 확인하세요.';
+      return 'LTV ' + lv.toFixed(1) + '%, DSR ' + ds.toFixed(1) + '%예요. 실제 한도는 지역·주택 수·은행 심사에 따라 달라요.';
+    },
+    sleep: function () {
+      var w = doc.getElementById('w'); if (!w || !w.value) return '';
+      return '성인 권장 수면은 7~9시간이에요. 5주기(7.5시간)가 그 가운데예요. 기상 시각을 바꾸면 다시 계산돼요.';
+    }
+  };
+  var noteSlug = file.replace('.html', '');
+  function addNote() {
+    var fn = NOTES[noteSlug]; if (!fn) return;
+    var txt = ''; try { txt = fn() || ''; } catch (e) { txt = ''; }
+    var old = doc.getElementById('rnote'); if (old) old.remove();
+    if (!txt) return;
+    var host = doc.getElementById('out') || doc.querySelector('.result') || $('main .card .grid');
+    if (!host) return;
+    var p = doc.createElement('p'); p.id = 'rnote'; p.className = 'rnote'; p.textContent = txt;
+    if (host.classList && host.classList.contains('grid')) host.insertAdjacentElement('afterend', p);
+    else host.insertAdjacentElement('afterend', p);
+  }
+  if (NOTES[noteSlug]) {
+    doc.addEventListener('input', function () { setTimeout(addNote, 0); }, true);
+    doc.addEventListener('change', function () { setTimeout(addNote, 0); }, true);
+    addNote();
   }
 })();
 </script><!--/cj--></body></html>

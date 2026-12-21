@@ -329,6 +329,78 @@ for _a, _r, _i, _l in [("1000000", "3.3", 30000, 3000), ("1000000", "8.8", 80000
     case("withholding", {"k": _r, "a": _a}, f"소득세 {_i:,}원 + 지방소득세 {_l:,}원", f"실수령 {int(_a) - _i - _l:,}원", name=f"guide3-wh-{_r}-{_a}")
 case("stock", {"b": "50000", "s": "56000", "q": "100", "fee": "0.015", "tx": "0.15"}, "실현 손익 590,010원", "(11.8%)", "수수료 1,590원 · 거래세 8,400원", "매수금액 5,000,000원 · 매도금액 5,600,000원", name="guide3-stock")
 
+# ---- cheongyak (청약 가점 계산기): reference values computed from 주택공급에 관한 규칙 별표 1 ----
+def _cy_add_years(d, n):
+    try:
+        return d.replace(year=d.year + n)
+    except ValueError:
+        return d.replace(year=d.year + n, day=28)
+
+
+def _cy_months(a, b):
+    if b < a:
+        return 0
+    m = (b.year - a.year) * 12 + (b.month - a.month)
+    if b.day < a.day:
+        m -= 1
+    return max(0, m)
+
+
+def _cy_case(name, base, bdate, join, married=False, mdate=None, disposal=None, allhome=True,
+             parents=0, inlaws=0, children=0, minor=False, spouse=0):
+    base_d = dt.date.fromisoformat(base); bd = dt.date.fromisoformat(bdate); jd = dt.date.fromisoformat(join)
+    age30 = _cy_add_years(bd, 30)
+    start = age30
+    if married and mdate and dt.date.fromisoformat(mdate) < age30:
+        start = dt.date.fromisoformat(mdate)
+    if disposal:
+        dd = dt.date.fromisoformat(disposal)
+        if dd > start:
+            start = dd
+    under30_unmarried = (not married) and base_d < age30
+    if not allhome or under30_unmarried or start > base_d:
+        hs = 0
+    else:
+        hy = _cy_months(start, base_d) // 12
+        hs = 32 if hy >= 15 else 2 * (hy + 1)
+    dep = (1 if married else 0) + parents + (inlaws if married else 0) + children
+    ds = min(35, 5 + 5 * dep)
+    if minor:
+        age19 = _cy_add_years(bd, 19)
+        cred = min(60, _cy_months(jd, age19)) + _cy_months(age19, base_d) if jd < age19 else _cy_months(jd, base_d)
+    else:
+        cred = _cy_months(jd, base_d)
+    own = 1 if cred < 6 else (2 if cred < 12 else min(17, 2 + cred // 12))
+    js = min(17, own + (spouse if married else 0))
+    total = hs + ds + js
+    inp = {"base": base, "bdate": bdate, "join": join, "married": "yes" if married else "no",
+           "allHome": "true" if allhome else "false"}
+    if married and mdate: inp["mdate"] = mdate
+    if disposal: inp["disposal"] = disposal
+    if parents: inp["parents"] = str(parents)
+    if inlaws: inp["inlaws"] = str(inlaws)
+    if children: inp["children"] = str(children)
+    if minor: inp["minorJoin"] = "yes"
+    if spouse: inp["spouseJoin"] = str(spouse)
+    case("cheongyak", inp, f"청약 가점 {total}점", f"무주택기간 {hs}점 / 32", f"부양가족 {ds}점 / 35",
+         f"청약통장 {js}점 / 17", name=name)
+
+
+_cy_case("cy-under30-unmarried", "2026-10-07", "2000-05-20", "2020-10-07")
+_cy_case("cy-married-before30", "2026-10-07", "1998-01-01", "2018-01-01", married=True, mdate="2019-06-01")
+_cy_case("cy-15y-max", "2026-10-07", "1981-01-01", "2008-01-01")
+_cy_case("cy-disposal", "2026-10-07", "1985-01-01", "2015-01-01", disposal="2022-03-01")
+_cy_case("cy-deps6-max", "2026-10-07", "1990-01-01", "2010-01-01", married=True, mdate="2015-05-10",
+         parents=2, inlaws=2, children=1)
+_cy_case("cy-minor-cap5", "2026-10-07", "2002-01-01", "2010-01-01", minor=True)
+_cy_case("cy-spouse-cap", "2026-10-07", "1990-01-01", "2012-01-01", married=True, mdate="2015-05-10", spouse=3)
+_cy_case("cy-bank-under6mo", "2026-10-07", "1990-01-01", "2026-06-01")
+_cy_case("cy-bank-6to12mo", "2026-10-07", "1990-01-01", "2026-01-01")
+_cy_case("cy-bank-15y-boundary", "2026-10-07", "1990-01-01", "2011-10-07")
+_cy_case("cy-bank-14y11m", "2026-10-07", "1990-01-01", "2011-10-08")
+_cy_case("cy-age30-today", "2026-10-07", "1996-10-07", "2016-10-07")
+_cy_case("cy-allhome-unchecked", "2026-10-07", "1981-01-01", "2008-01-01", allhome=False)
+
 if __name__ == "__main__":
     json.dump(cases, open("tests/cases.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(cases), "cases")
