@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>청약 가점 계산기 2027 — 84점 만점 즉시 계산 (무주택·부양가족·통장)</title><meta name="description" content="무주택기간·부양가족·청약통장 가입기간으로 청약 가점을 84점 만점으로 즉시 계산합니다. 주택공급에 관한 규칙 별표 1(2026.11.24 개정) 기준.">
+<!--hd--><link rel="canonical" href="https://angelowounds-oss.github.io/-/cheongyak.html"><meta property="og:type" content="website"><meta property="og:site_name" content="간편계산기"><meta property="og:title" content="청약 가점 계산기 2027 — 84점 만점 즉시 계산 (무주택·부양가족·통장)"><meta property="og:description" content="무주택기간·부양가족·청약통장 가입기간으로 청약 가점을 84점 만점으로 즉시 계산합니다. 주택공급에 관한 규칙 별표 1(2026.11.24 개정) 기준."><meta property="og:url" content="https://angelowounds-oss.github.io/-/cheongyak.html"><meta property="og:image" content="https://angelowounds-oss.github.io/-/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#c8f542"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap"><!--/hd--><link rel="stylesheet" href="style.css"><!--hm--><script>(function(){try{var m=localStorage.getItem('mode');if(m&&m!=='auto')document.documentElement.setAttribute('data-theme',m)}catch(e){}})()</script><!--/hm--></head><body data-hashsync="1">
+<header><a href="index.html" class="logo">간편계산기</a><nav><a href="index.html#mz">갓생</a><a href="index.html#play">놀이</a><a href="index.html#student">대학생 필수</a><a href="index.html#courses">코스</a><a href="index.html#all">전체 계산기</a><a href="about.html">소개</a><a href="en/" lang="en" hreflang="en">English</a></nav></header>
+<main><h1>청약 가점 계산기</h1>
+<p class="lead">만 30세·혼인·가입일을 넣으면 <b>무주택기간 32점 + 부양가족 35점 + 청약통장 17점</b>을 바로 계산해요. 입력값은 이 브라우저 밖으로 나가지 않아요.</p><div class="card cy-form"><div class="cy-grid"><div><label for="base">기준일 (입주자모집공고일)</label><input type="date" id="base"></div><div><label for="bdate">생년월일 (양력)</label><input type="date" id="bdate" value="1996-03-01"></div><div><label for="married">혼인 여부</label><select id="married"><option value="no">미혼</option><option value="yes">기혼</option></select></div><div><label for="mdate">혼인신고일 (기혼일 때)</label><input type="date" id="mdate" disabled></div><div><label for="disposal">주택 처분일 (처분 이력 있으면)</label><input type="date" id="disposal"></div><div><label for="join">청약통장 가입일 (순위기산일)</label><input type="date" id="join"></div><div><label for="parents">직계존속 수 (3년 이상 등재)</label><input type="number" id="parents" value="0" min="0" step="1"></div><div><label for="inlaws">배우자 직계존속 수 (3년 이상 등재)</label><input type="number" id="inlaws" value="0" min="0" step="1" disabled></div><div><label for="children">미혼 직계비속 수 (30세 이상은 1년 이상 등재)</label><input type="number" id="children" value="0" min="0" step="1"></div><div><label for="minorJoin">미성년 가입 여부</label><select id="minorJoin"><option value="no">성인 된 뒤 가입</option><option value="yes">미성년 때 가입 (최대 5년 인정)</option></select></div><div><label for="spouseJoin">배우자 통장 가입기간 점수</label><select id="spouseJoin"><option value="0">0점 (없음)</option><option value="1">1점</option><option value="2">2점</option><option value="3">3점 (최대)</option></select></div></div><label class="cy-check"><input type="checkbox" id="allHome" checked> 세대원 전원 무주택이에요</label><div class="result" id="res" aria-live="polite"></div></div><h2>가점제 적용 비율</h2><p>민영주택 85㎡ 이하는 가점 40%·추첨 60%, 85㎡ 초과는 가점 30%·추첨 70%가 일반적이에요. 투기과열지구 등에서는 비율이 달라질 수 있어요.</p><!--guide--><section class="guide">
+<h2>청약 가점은 84점 만점이에요</h2>
+<p>민영주택 가점제는 <b>무주택기간 32점 + 부양가족 35점 + 청약통장 가입기간 17점</b>으로 84점 만점이에요. 기준은 주택공급에 관한 규칙 별표 1(2026.11.24 개정)이에요.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="예시 표"><table><thead><tr><th>항목</th><th>배점</th><th>점수표 요약</th></tr></thead><tbody><tr><td>무주택기간</td><td>32점</td><td>만 30세(또는 30세 전 혼인신고일)부터 1년 미만 2점 → 매년 2점 → 15년 이상 32점</td></tr><tr><td>부양가족 수</td><td>35점</td><td>0명 5점 → 1명 10점 → … → 5명 30점 → 6명 이상 35점</td></tr><tr><td>청약통장 가입기간</td><td>17점</td><td>6개월 미만 1점, 6개월~1년 2점, 1년 3점 → 매년 1점 → 15년 이상 17점</td></tr></tbody></table></div>
+<h2>가점을 올리는 방법 (계산 예시)</h2>
+<p>예를 들어 1996년 3월 1일생이 2026년 12월 21일에 계산한다고 해 볼게요. 만 30세 생일은 2026년 3월 1일이라 무주택기간은 9개월(1년 미만) → 2점이에요. 1년이 차는 2027년 3월 1일부터는 4점이 돼요. 부양가족이 0명이면 5점, 배우자·미혼 직계비속·3년 이상 함께 등재한 직계존속 1명이 늘 때마다 5점씩 올라 6명 이상이면 35점이에요. 통장은 2016년 12월 21일에 가입했다면 10년 → 12점이고, 15년이 차는 2031년 12월 21일에 17점이 돼요.</p>
+<h2>자주 헷갈리는 3가지</h2>
+<ul>
+<li><b>만 30세 미만 미혼은 무주택기간이 0점이에요.</b> 30세 전에 혼인신고를 했다면 혼인신고일부터 기산해요.</li>
+<li><b>주택을 소유했던 적이 있으면</b> 처분 후 무주택이 된 날과 만 30세 중 늦은 날부터 다시 세요. 세대원 전원이 무주택이어야 해요.</li>
+<li><b>미성년 때 가입한 기간은 최대 5년만 인정</b>돼요(2024.7.1 시행. 2023.12.31 이전에 인정된 기간은 2년 등 경과 규정이 있어요). 배우자 통장 가입기간은 50%, 최대 3점까지 더하고 합계 17점을 넘지 않아요.</li>
+</ul>
+<h2>가점제 적용 비율과 제외 대상</h2>
+<p>민영주택 85㎡ 이하는 가점 40%·추첨 60%, 85㎡ 초과는 가점 30%·추첨 70%가 일반적이에요. 투기과열지구 등에서는 가점 비율이 달라질 수 있어요. 최근 2년 이내 가점제 당첨 세대, 1호·1세대 주택 소유 세대 등은 가점제 대상에서 제외될 수 있어요. 특별공급은 별도 기준을 써요.</p>
+<h2>같이 쓰면 좋은 계산기</h2>
+<ul>
+<li>자금 계획은 <a href="jeonse.html">전월세 전환 계산기</a>, <a href="ltv.html">LTV·DSR 계산기</a>, <a href="deposit.html">예적금 이자 계산기</a>, <a href="prepay.html">중도상환수수료 계산기</a>로 확인하세요.</li>
+<li>월세 부담은 <a href="rentratio.html">월세 부담 계산기</a>, 내 집 마련 속도는 <a href="housing-clock.html">내 집 마련 시계</a>에서 볼 수 있어요.</li>
+<li>이사·전세 코스: <a href="course-move.html">이사·전세 코스 5단계</a></li>
+</ul>
+<p class="reviewed">작성 기준일: 2026년 12월 · 전문가 검수를 받지 않은 참고용 계산이에요 · 공식 기관이 아니에요 · 최종 가점은 청약홈(applyhome.co.kr)·해당 은행에서 확인하세요 · 기준: 주택공급에 관한 규칙 별표 1(2026.11.24 개정)</p>
+</section><!--/guide--><!--fb--><div class="fb" data-slug="cheongyak"><span class="fbq">이 계산기 어땠나요?</span><button type="button" data-v="up">도움됐어요</button><button type="button" data-v="down">아쉬워요</button><span class="fbt" role="status"></span></div><!--/fb--><div class="faq-block"><h2>자주 묻는 질문</h2><h3>가점제 적용 비율은 어떻게 되나요?</h3><p>민영주택 85㎡ 이하는 가점 40%·추첨 60%, 85㎡ 초과는 가점 30%·추첨 70%가 일반적이에요. 투기과열지구 등에서는 가점 비율이 달라질 수 있어요.</p><h3>만 30세 미만이면 무주택기간 점수는요?</h3><p>미혼이면 0점이에요. 만 30세 생일부터 기산하고, 30세 전에 혼인신고를 했다면 혼인신고일부터 기산해요.</p><h3>배우자 통장 가입기간도 합산되나요?</h3><p>배우자 가입기간의 50%, 최대 3점까지 합산하고 두 사람 합계는 17점을 넘을 수 없어요.</p><h3>미성년 때 가입한 기간은 모두 인정되나요?</h3><p>최대 5년까지만 인정돼요(2024.7.1 시행). 2023.12.31 이전에 인정된 기간은 2년 등 경과 규정이 있어요.</p><h3>무주택기간은 언제부터 세나요?</h3><p>원칙적으로 만 30세부터예요. 주택을 소유했던 적이 있으면 처분 후 무주택이 된 날과 만 30세 중 늦은 날부터 세고, 세대원 전원이 무주택이어야 해요.</p><h3>특별공급과 가점제는 무엇이 다른가요?</h3><p>가점제는 점수로 당첨자를 가리는 일반공급 방식이고, 특별공급은 신혼부부·생애최초 등 자격별 별도 기준을 써요. 국민주택은 순차제·추첨 등 별도 방식이에요.</p></div><h2>관련 계산기</h2><div class="tools"><a href="pyeong.html">평수 계산기</a><a href="jeonse.html">전월세 전환 계산기</a><a href="fuel.html">연비·주유비 계산기</a><a href="splitbill.html">더치페이 계산기</a></div>
+</main>
+<footer><span class="note">계산 결과는 참고용이에요. 큰 돈은 꼭 한 번 더 확인! 입력한 값은 서버로 전송되지 않아요.</span><span class="theme" role="group" aria-label="포인트 색 고르기">포인트 색 <button type="button" data-c="#c8f542" aria-label="라임"></button><button type="button" data-c="#ffe14d" aria-label="노랑"></button><button type="button" data-c="#7ee0ff" aria-label="하늘"></button><button type="button" data-c="#ff9ec7" aria-label="핑크"></button></span><button type="button" class="modebtn">화면 자동</button><span class="fl"><a href="about.html">소개</a><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a><a href="saju-tarot/">사주·타로</a></span></footer>
+<script>(function(){
+var $=function(id){return document.getElementById(id)};
+var IDS=['base','bdate','married','mdate','disposal','allHome','parents','inlaws','children','join','minorJoin','spouseJoin'];
+function pad(n){return String(n).padStart(2,'0')}
+function fmt(d){return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()}
+function parse(s){if(!s)return null;var a=s.split('-').map(Number);if(a.length!==3||isNaN(a[0])||isNaN(a[1])||isNaN(a[2]))return null;var d=new Date(a[0],a[1]-1,a[2]);if(d.getMonth()!==a[1]-1||d.getDate()!==a[2])return null;return d}
+function addYears(d,n){var r=new Date(d.getFullYear()+n,d.getMonth(),d.getDate());if(r.getMonth()!==d.getMonth())r=new Date(d.getFullYear()+n,d.getMonth()+1,0);return r}
+function fullMonths(a,b){if(!a||!b||b<a)return 0;var m=(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth());if(b.getDate()<a.getDate())m--;return m<0?0:m}
+function fullYears(a,b){return Math.floor(fullMonths(a,b)/12)}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function tenYearsAgo(){var d=new Date();d.setFullYear(d.getFullYear()-10);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function val(i){var e=$(i);return e.type==='checkbox'?(e.checked?'1':'0'):e.value}
+function save(){try{history.replaceState(null,'','#'+IDS.map(function(i){return i+'='+encodeURIComponent(val(i))}).join('&'))}catch(e){}}
+function load(){try{var h=location.hash.slice(1);if(h.indexOf('=')<0)return;var o={};h.split('&').forEach(function(p){var kv=p.split('=');o[kv[0]]=decodeURIComponent(kv[1]||'')});IDS.forEach(function(i){var e=$(i);if(!(i in o))return;if(e.type==='checkbox')e.checked=(o[i]==='1'||o[i]===true);else e.value=o[i]})}catch(e){}}
+function sync(){$('mdate').disabled=$('married').value!=='yes';$('inlaws').disabled=$('married').value!=='yes'}
+function calc(){
+  var base=parse($('base').value),bdate=parse($('bdate').value),join=parse($('join').value),res=$('res');
+  if(!base||!bdate||!join){res.innerHTML='<small>기준일·생년월일·청약통장 가입일을 입력해 주세요.</small>';return}
+  if(bdate>base||join>base){res.innerHTML='<small>날짜를 다시 확인해 주세요. 생년월일과 가입일은 기준일보다 앞서야 해요.</small>';return}
+  var married=$('married').value==='yes',mdate=parse($('mdate').value);
+  if(married&&!mdate){res.innerHTML='<small>혼인신고일을 입력해 주세요.</small>';return}
+  var age30=addYears(bdate,30),start=age30;
+  if(married&&mdate&&mdate<age30)start=mdate;
+  var disposal=parse($('disposal').value);
+  if(disposal&&disposal>start)start=disposal;
+  var allHome=$('allHome').checked,under30Unmarried=!married&&base<age30;
+  var hScore=0,hNote='',hNext='';
+  if(!allHome){hNote='세대 전원 무주택 요건을 충족해야 점수가 인정돼요.'}
+  else if(under30Unmarried||start>base){hNote='만 30세 미만 미혼 무주택자는 0점이에요.'}
+  else{var hy=fullYears(start,base);hScore=hy>=15?32:2*(hy+1);hNote=fmt(start)+'부터 '+hy+'년 '+(fullMonths(start,base)%12)+'개월'+(hScore>=32?' · 만점':'')}
+  if(allHome&&under30Unmarried){hNext='만 30세까지 '+Math.max(0,Math.round((age30-base)/864e5))+'일 ('+fmt(age30)+')'}
+  else if(allHome&&start<=base&&hScore<32){var ny=addYears(start,fullYears(start,base)+1);hNext='다음 +2점까지 '+Math.max(0,Math.round((ny-base)/864e5))+'일 ('+fmt(ny)+')'}
+  var parents=Math.max(0,Math.floor(+$('parents').value||0));
+  var inlaws=married?Math.max(0,Math.floor(+$('inlaws').value||0)):0;
+  var children=Math.max(0,Math.floor(+$('children').value||0));
+  var dep=(married?1:0)+parents+inlaws+children;
+  var dScore=Math.min(35,5+5*dep);
+  var dNote='합계 '+dep+'명 (배우자 '+(married?1:0)+' · 직계존속 '+parents+' · 배우자 직계존속 '+inlaws+' · 직계비속 '+children+')';
+  var dAdvice=dScore>=35?'부양가족 만점이에요.':'1명 늘 때마다 +5점 (다음 목표 '+Math.min(6,dep+1)+'명 → '+Math.min(35,5+5*(dep+1))+'점)';
+  var minor=$('minorJoin').value==='yes',credited=0;
+  if(minor){var age19=addYears(bdate,19);if(join<age19){credited=Math.min(60,fullMonths(join,age19))+fullMonths(age19,base)}else{credited=fullMonths(join,base)}}
+  else{credited=fullMonths(join,base)}
+  var own=credited<6?1:(credited<12?2:Math.min(17,2+Math.floor(credited/12)));
+  var sp=married?(+$('spouseJoin').value||0):0;
+  var jScore=Math.min(17,own+sp);
+  var jNote=fmt(join)+' 가입 · 인정 '+(Math.floor(credited/12))+'년 '+(credited%12)+'개월'+(minor?' (미성년 기간 최대 5년 반영)':'');
+  var jNext='';
+  if(jScore<17){var th=credited<6?6:(credited<12?12:(Math.floor(credited/12)+1)*12);jNext='다음 +1점까지 약 '+(th-credited)+'개월'}
+  var total=hScore+dScore+jScore,pct=Math.min(100,total/84*100);
+  var cautions=[];
+  if(!allHome)cautions.push('세대원 전원이 무주택이어야 무주택기간 점수가 인정돼요.');
+  if(under30Unmarried)cautions.push('만 30세 미만 미혼은 무주택기간 0점이에요. 30세 전 혼인신고를 했다면 혼인신고일부터 기산해요.');
+  if(disposal)cautions.push('주택을 처분한 적이 있으면 처분 후 무주택이 된 날과 만 30세 중 늦은 날부터 다시 세요.');
+  if(minor)cautions.push('미성년 가입기간은 최대 5년까지만 인정돼요(2023.12.31 이전 인정분 2년 등 경과 규정 있음).');
+  if(married&&sp>0)cautions.push('배우자 통장 가입기간은 50%, 최대 3점까지만 합산돼요(합계 17점 상한).');
+  cautions.push('과거 2년 이내 가점제 당첨 세대, 1호·1세대 주택 소유 세대 등은 가점제 대상에서 제외(추첨제)될 수 있어요.');
+  var tip=total>=70?'상위권 점수예요. 남은 점수는 천천히 쌓고 청약통장·부양가족 요건을 정확히 확인하세요.':total>=50?'중간권이에요. 부양가족과 통장 가입기간은 시간이 지나면 올라갑니다.':'기본 점수부터 차근차근 쌓아 보세요. 만 30세·통장 가입기간은 시간이 지나면 자연히 오릅니다.';
+  res.innerHTML='<div class="cy-total"><span>청약 가점</span><b>'+total+'점</b><span class="cy-max">/ 84점</span></div>'+'<div class="cy-gauge" role="img" aria-label="84점 만점에 '+total+'점"><i style="width:'+pct.toFixed(1)+'%"></i></div>'+'<ul class="cy-list">'+'<li><span>무주택기간</span><b>'+hScore+'점</b><em>/ 32</em><small>'+hNote+(hNext?' · '+hNext:'')+'</small></li>'+'<li><span>부양가족</span><b>'+dScore+'점</b><em>/ 35</em><small>'+dNote+' · '+dAdvice+'</small></li>'+'<li><span>청약통장</span><b>'+jScore+'점</b><em>/ 17</em><small>'+jNote+(jNext?' · '+jNext:'')+'</small></li>'+'</ul>'+'<p class="cy-advice">'+tip+'</p>'+'<ul class="cy-warn">'+cautions.map(function(c){return '<li>'+c+'</li>'}).join('')+'</ul>'+'<p class="cy-src">기준: 주택공급에 관한 규칙 별표 1(2026.11.24 개정) · 공식 기관이 아니며 최종 가점은 청약홈(applyhome.co.kr)·해당 은행에서 확인하세요.</p>';
+  save();
+}
+$('base').value=todayStr();
+if(!$('join').value)$('join').value=tenYearsAgo();
+load();
+sync();
+IDS.forEach(function(i){var e=$(i);e.addEventListener('input',function(){sync();calc()});e.addEventListener('change',function(){sync();calc()})});
+$('married').addEventListener('change',function(){if($('married').value!=='yes'){$('mdate').value='';$('inlaws').value=0}sync();calc()});
+window.addEventListener('hashchange',function(){load();sync();calc()});
+calc();
+})();</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "가점제 적용 비율은 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "민영주택 85㎡ 이하는 가점 40%·추첨 60%, 85㎡ 초과는 가점 30%·추첨 70%가 일반적이에요. 투기과열지구 등에서는 가점 비율이 달라질 수 있어요."}}, {"@type": "Question", "name": "만 30세 미만이면 무주택기간 점수는요?", "acceptedAnswer": {"@type": "Answer", "text": "미혼이면 0점이에요. 만 30세 생일부터 기산하고, 30세 전에 혼인신고를 했다면 혼인신고일부터 기산해요."}}, {"@type": "Question", "name": "배우자 통장 가입기간도 합산되나요?", "acceptedAnswer": {"@type": "Answer", "text": "배우자 가입기간의 50%, 최대 3점까지 합산하고 두 사람 합계는 17점을 넘을 수 없어요."}}, {"@type": "Question", "name": "미성년 때 가입한 기간은 모두 인정되나요?", "acceptedAnswer": {"@type": "Answer", "text": "최대 5년까지만 인정돼요(2024.7.1 시행). 2023.12.31 이전에 인정된 기간은 2년 등 경과 규정이 있어요."}}, {"@type": "Question", "name": "무주택기간은 언제부터 세나요?", "acceptedAnswer": {"@type": "Answer", "text": "원칙적으로 만 30세부터예요. 주택을 소유했던 적이 있으면 처분 후 무주택이 된 날과 만 30세 중 늦은 날부터 세고, 세대원 전원이 무주택이어야 해요."}}, {"@type": "Question", "name": "특별공급과 가점제는 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "가점제는 점수로 당첨자를 가리는 일반공급 방식이고, 특별공급은 신혼부부·생애최초 등 자격별 별도 기준을 써요. 국민주택은 순차제·추첨 등 별도 방식이에요."}}]}</script><!--cj--><script>(function () {
+  var doc = document, root = doc.documentElement;
+  var $ = function (s, r) { return (r || doc).querySelector(s); };
+  var LS = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  var L = {
+    screen: '화면 ', mode: { auto: '자동', dark: '다크', light: '라이트' }, fav: '☆ 즐겨찾기', unfav: '★ 즐겨찾기 해제',
+    up: '고마워요! 더 잘 만들게요.', down: '알려줘서 고마워요. 고칠 점을 찾아볼게요.', copied: '복사됨',
+    kicker: '오늘의 계산', brand: '간편계산기', cta: '나도 계산해보기', cardLabel: '이미지 카드', cardAlt: ' 결과 이미지 카드',
+    cardTip: '이미지를 길게 눌러(또는 우클릭) 저장하세요', download: '다운로드', close: '닫기', share: '결과 복사해서 공유',
+    mkCard: '이미지 카드 만들기', ns: '', shareNote: '공유 링크에는 입력한 숫자가 함께 담겨요. 연봉처럼 민감한 값은 공유할 때 주의하세요.'
+  };
+  try { if (window.__L) for (var k in window.__L) L[k] = window.__L[k]; } catch (e) {}
+  var isHome = !!$('.hero');
+  var file = (location.pathname.split('/').pop() || 'index.html');
+
+  /* accent color */
+  try { var ac = localStorage.getItem('accent'); if (ac) root.style.setProperty('--lime', ac); } catch (e) {}
+  doc.querySelectorAll('.theme button').forEach(function (b) {
+    b.style.background = b.dataset.c;
+    b.addEventListener('click', function () {
+      root.style.setProperty('--lime', b.dataset.c);
+      try { localStorage.setItem('accent', b.dataset.c); } catch (e) {}
+    });
+  });
+
+  /* light / dark / auto */
+  var MODES = ['auto', 'dark', 'light'], LABEL = L.mode;
+  var mode = 'auto';
+  try { mode = localStorage.getItem('mode') || 'auto'; } catch (e) {}
+  function applyMode(m) { if (m === 'dark' || m === 'light') root.setAttribute('data-theme', m); else root.removeAttribute('data-theme'); }
+  applyMode(mode);
+  var mb = $('.modebtn');
+  if (mb) {
+    mb.textContent = L.screen + LABEL[mode];
+    mb.addEventListener('click', function () {
+      mode = MODES[(MODES.indexOf(mode) + 1) % 3];
+      applyMode(mode);
+      try { localStorage.setItem('mode', mode); } catch (e) {}
+      mb.textContent = L.screen + LABEL[mode];
+    });
+  }
+
+  var cs = $('#cur');
+  if (cs) {
+    try { var cv = localStorage.getItem('cur'); cs.value = cv === null ? '$' : cv; } catch (e) {}
+    cs.addEventListener('change', function () { try { localStorage.setItem('cur', cs.value); } catch (e) {} location.reload(); });
+  }
+
+  var title = doc.title.split(' - ')[0];
+
+  /* favorites + recent */
+  function clean(list) {
+    return (Array.isArray(list) ? list : []).filter(function (x) {
+      return x && typeof x.s === 'string' && typeof x.t === 'string' && /^[a-z0-9-]+\.html$/.test(x.s) && x.t.length < 80;
+    });
+  }
+  var favs = clean(LS.get('favs' + L.ns, [])), recent = clean(LS.get('recent' + L.ns, []));
+  function inFav(s) { return favs.some(function (f) { return f.s === s; }); }
+  var h1 = $('main h1');
+  var isTool = !isHome && h1 && $('main .card') && !/^(about|terms|privacy|404|course-[a-z0-9-]+|saju-tarot)\.html$/.test(file);
+  var favBtn = null;
+  if (isTool) {
+    recent = recent.filter(function (r) { return r.s !== file; });
+    recent.unshift({ s: file, t: title });
+    LS.set('recent' + L.ns, recent.slice(0, 8));
+    var fb = doc.createElement('button');
+    fb.type = 'button'; fb.className = 'favbtn';
+    var paint = function () { var on = inFav(file); fb.textContent = on ? L.unfav : L.fav; fb.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+    paint();
+    fb.addEventListener('click', function () {
+      if (inFav(file)) favs = favs.filter(function (f) { return f.s !== file; });
+      else favs.unshift({ s: file, t: title });
+      LS.set('favs' + L.ns, favs); paint();
+    });
+    favBtn = fb;
+    var firstCard = $('main .card');
+    if (firstCard) firstCard.insertAdjacentElement('afterend', fb); else h1.insertAdjacentElement('afterend', fb);
+  }
+  if (isHome) {
+    var list = $('#minelist'), box = $('#mine');
+    if (list && box) {
+      var seen = {}, items = [];
+      favs.forEach(function (f) { if (!seen[f.s]) { seen[f.s] = 1; items.push({ s: f.s, t: '★ ' + f.t }); } });
+      recent.forEach(function (r) { if (!seen[r.s] && items.length < 10) { seen[r.s] = 1; items.push(r); } });
+      if (items.length) {
+        items.forEach(function (it) { var a = doc.createElement('a'); a.className = 'pill'; a.href = it.s; a.textContent = it.t; list.appendChild(a); });
+        box.hidden = false;
+      }
+    }
+  }
+
+  /* quick feedback */
+  var fbBox = $('.fb');
+  if (fbBox) {
+    var fkey = 'fb' + L.ns + ':' + fbBox.dataset.slug, msg = $('.fbt', fbBox), done = LS.get(fkey, null);
+    var thank = function (v) { msg.textContent = v === 'up' ? L.up : L.down; fbBox.classList.add('voted'); };
+    if (done) thank(done);
+    fbBox.querySelectorAll('button[data-v]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (LS.get(fkey, null)) return;
+        var v = b.dataset.v; LS.set(fkey, v); thank(v);
+        try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'feedback/' + v + '/' + fbBox.dataset.slug, title: title, event: true }); } catch (e) {}
+      });
+    });
+  }
+
+  /* share text + image card */
+  var out = doc.getElementById('out'), r = $('.result') || out;
+  function bodyText() {
+    return out ? out.innerText.trim()
+      : Array.prototype.map.call(doc.querySelectorAll('.result'), function (e) { return e.innerText.trim(); }).filter(Boolean).join('\n');
+  }
+  function copy(t, btn, label) {
+    var done = function () { btn.textContent = L.copied; setTimeout(function () { btn.textContent = label; }, 1800); };
+    var fallback = function () { var a = doc.createElement('textarea'); a.value = t; doc.body.appendChild(a); a.select(); try { doc.execCommand('copy'); done(); } catch (e) {} a.remove(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+  }
+
+  function wrap(ctx, text, maxW) {
+    var words = text.split(' '), lines = [], cur = '';
+    words.forEach(function (w) {
+      var t = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(t).width <= maxW) { cur = t; return; }
+      if (cur) { lines.push(cur); cur = ''; }
+      if (ctx.measureText(w).width <= maxW) { cur = w; return; }
+      var piece = '';
+      for (var i = 0; i < w.length; i++) {
+        if (ctx.measureText(piece + w[i]).width > maxW && piece) { lines.push(piece); piece = w[i]; } else piece += w[i];
+      }
+      cur = piece;
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function rr(ctx, x, y, w, h, rad) {
+    ctx.beginPath(); ctx.moveTo(x + rad, y); ctx.arcTo(x + w, y, x + w, y + h, rad); ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath();
+  }
+  function drawCard(ttl, lines) {
+    var W = 1080, cx = 70, cw = W - 160, px = cx + 56, tw = cw - 112, cy = 130;
+    var lime = getComputedStyle(root).getPropertyValue('--lime').trim() || '#c8f542';
+    var tmp = doc.createElement('canvas').getContext('2d');
+    var ops = [], py = cy + 170;
+    tmp.font = '64px "Jua", "Noto Sans KR", sans-serif';
+    wrap(tmp, ttl, tw).slice(0, 2).forEach(function (l) { ops.push({ t: l, f: '64px "Jua", "Noto Sans KR", sans-serif', y: py, c: '#141414' }); py += 80; });
+    py += 28;
+    lines.slice(0, 9).forEach(function (ln, idx) {
+      var big = idx === 0, f = (big ? '700 60px' : '400 42px') + ' "Noto Sans KR", sans-serif';
+      tmp.font = f;
+      wrap(tmp, ln, tw).slice(0, big ? 3 : 2).forEach(function (w) {
+        ops.push({ t: w, f: f, y: py, c: big ? '#141414' : '#3a3656', hl: big ? tmp.measureText(w).width : 0 });
+        py += big ? 80 : 58;
+      });
+      py += big ? 22 : 8;
+    });
+    var ch = Math.max(520, py - cy + 40), H = cy + ch + 70 + 96 + 90;
+    var c = doc.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    x.fillStyle = '#f6f4ff'; x.fillRect(0, 0, W, H);
+    x.strokeStyle = '#ddd7ff'; x.lineWidth = 2;
+    for (var yy = 36; yy < H; yy += 72) { x.beginPath(); x.moveTo(0, yy); x.lineTo(W, yy); x.stroke(); }
+    x.fillStyle = '#141414'; rr(x, cx + 20, cy + 20, cw, ch, 44); x.fill();
+    x.fillStyle = '#ffffff'; rr(x, cx, cy, cw, ch, 44); x.fill();
+    x.lineWidth = 8; x.strokeStyle = '#141414'; rr(x, cx, cy, cw, ch, 44); x.stroke();
+    x.textBaseline = 'alphabetic';
+    x.fillStyle = '#5b3df5'; x.font = '700 40px "Gaegu", "Noto Sans KR", sans-serif'; x.fillText(L.kicker, px, cy + 84);
+    ops.forEach(function (o) {
+      if (o.hl) { x.fillStyle = lime; x.fillRect(px - 10, o.y - 56, o.hl + 20, 74); }
+      x.fillStyle = o.c; x.font = o.f; x.fillText(o.t, px, o.y);
+    });
+    var fy = cy + ch + 70;
+    x.fillStyle = lime; rr(x, 70, fy, 360, 96, 24); x.fill();
+    x.lineWidth = 6; x.strokeStyle = '#141414'; rr(x, 70, fy, 360, 96, 24); x.stroke();
+    x.fillStyle = '#141414'; x.font = '48px "Jua", "Noto Sans KR", sans-serif'; x.fillText(L.brand, 106, fy + 66);
+    x.fillStyle = '#5a5675'; x.font = '400 34px "Noto Sans KR", sans-serif'; x.textAlign = 'right';
+    x.fillText(L.cta, W - 80, fy + 62); x.textAlign = 'left';
+    return c.toDataURL('image/png');
+  }
+  function showCard(url) {
+    var ov = doc.createElement('div'); ov.className = 'overlay'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', L.cardLabel);
+    var box = doc.createElement('div'); box.className = 'ovbox';
+    var img = doc.createElement('img'); img.src = url; img.alt = title + L.cardAlt;
+    var tip = doc.createElement('p'); tip.textContent = L.cardTip;
+    var row = doc.createElement('div'); row.className = 'actions';
+    var dl = doc.createElement('a'); dl.className = 'btnlink'; dl.href = url; dl.download = L.brand + '-' + file.replace('.html', '') + '.png'; dl.textContent = L.download;
+    var cl = doc.createElement('button'); cl.type = 'button'; cl.textContent = L.close;
+    row.appendChild(dl); row.appendChild(cl); box.appendChild(img); box.appendChild(tip); box.appendChild(row); ov.appendChild(box); doc.body.appendChild(ov);
+    var close = function () { ov.remove(); };
+    cl.addEventListener('click', close); ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+  }
+
+  if (r && !isHome) {
+    var host = out || r.closest('.card') || r;
+    var row = doc.createElement('div'); row.className = 'actions';
+    if (!r.querySelector('button')) {
+      var sb = doc.createElement('button'); sb.type = 'button'; sb.className = 'sharebtn'; sb.textContent = L.share;
+      sb.addEventListener('click', function () {
+        var shareText = title + '\n' + bodyText();
+        if (navigator.share) {
+          navigator.share({ title: title, text: shareText, url: location.href }).catch(function () {});
+        } else {
+          copy(shareText + '\n' + location.href, sb, L.share);
+        }
+      });
+      row.appendChild(sb);
+    }
+    var ib = doc.createElement('button'); ib.type = 'button'; ib.className = 'imgbtn'; ib.textContent = L.mkCard;
+    ib.addEventListener('click', function () {
+      var lines = bodyText().split('\n').map(function (s) { return s.trim(); }).filter(function (s) { return s && s.indexOf(L.share) !== 0 && s.indexOf(L.mkCard) !== 0; });
+      var go = function () { showCard(drawCard(title, lines)); };
+      if (doc.fonts && doc.fonts.load) Promise.all([doc.fonts.load('64px Jua'), doc.fonts.load('700 40px "Noto Sans KR"')]).then(go, go); else go();
+    });
+    row.appendChild(ib);
+    host.insertAdjacentElement('afterend', row);
+    if (favBtn) row.insertAdjacentElement('afterend', favBtn);
+    var syncRow = function () { row.hidden = !bodyText().length; };
+    syncRow();
+    try {
+      var mo = new MutationObserver(syncRow);
+      (out ? [out] : Array.prototype.slice.call(doc.querySelectorAll('.result'))).forEach(function (el) { mo.observe(el, { childList: true, subtree: true, characterData: true }); });
+    } catch (e) {}
+    if (typeof IDS !== 'undefined') {
+      var note = doc.createElement('p'); note.className = 'sharenote';
+      note.textContent = L.shareNote;
+      row.insertAdjacentElement('afterend', note);
+      if (favBtn) note.insertAdjacentElement('afterend', favBtn);
+    }
+  }
+
+  /* URL hash state for hand-written calculator pages (generated tools handle it themselves) */
+  if (isTool && !doc.body.hasAttribute('data-hashsync')) {
+    var fields = Array.prototype.filter.call(doc.querySelectorAll('main .card input, main .card select, main .card textarea'), function (e) {
+      return e.id && e.type !== 'button' && e.type !== 'submit' && e.type !== 'checkbox' && e.type !== 'radio';
+    });
+    if (fields.length) {
+      var saveHash = function () {
+        var parts = fields.filter(function (e) { return e.value !== ''; }).map(function (e) { return e.id + '=' + encodeURIComponent(e.value); });
+        try { history.replaceState(null, '', '#' + parts.join('&')); } catch (e) {}
+      };
+      var loadHash = function () {
+        try {
+          var h = location.hash.slice(1); if (h.indexOf('=') < 0) return;
+          h.split('&').forEach(function (p) {
+            var kv = p.split('='); var el = doc.getElementById(kv[0]);
+            if (el && fields.indexOf(el) >= 0) {
+              el.value = decodeURIComponent(kv[1] || '');
+              el.dispatchEvent(new Event('input', { bubbles: true }));
+              el.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+          });
+          doc.querySelectorAll('main .card button[onclick]').forEach(function (btn) { try { btn.click(); } catch (e) {} });
+        } catch (e) {}
+      };
+      fields.forEach(function (e) { e.addEventListener('input', saveHash); e.addEventListener('change', saveHash); });
+      loadHash(); window.addEventListener('hashchange', loadHash);
+      var blur = doc.activeElement; if (blur && blur.blur) { try { blur.blur(); } catch (e) {} }
+    }
+  }
+
+  /* one-line result note ("내 결과 한 줄 해설") */
+  function nval(id) { var e = doc.getElementById(id); return e ? +e.value : NaN; }
+  var NOTES = {
+    wage: function () {
+      var r = doc.getElementById('r'); if (!r || !r.textContent) return '';
+      if (/주휴수당 0원/.test(r.textContent)) return '1주 소정근로시간이 15시간 미만이면 주휴수당은 없어요. 15시간 이상이면 주휴시간만큼 더 받을 수 있어요.';
+      return '주휴수당이 포함된 세전 금액이에요. 4대보험·세금을 떼면 실수령은 더 적어요.';
+    },
+    bmi: function () {
+      var h = nval('h'), w = nval('w'); if (!(h > 0 && w > 0)) return '';
+      var b = w / Math.pow(h / 100, 2);
+      if (b < 18.5) return 'BMI ' + b.toFixed(1) + '은 저체중 범위예요. 체중과 영양 상태를 함께 점검해 보세요.';
+      if (b < 23) return 'BMI ' + b.toFixed(1) + '은 정상 범위예요. 근육량이 많으면 BMI가 높게 나올 수 있어요.';
+      if (b < 25) return 'BMI ' + b.toFixed(1) + '은 비만 전단계(과체중)예요. 허리둘레와 체지방률을 함께 보세요.';
+      return 'BMI ' + b.toFixed(1) + '은 ' + (b < 30 ? '1단계' : b < 35 ? '2단계' : '3단계') + ' 비만 범위예요. BMI는 참고 지표이고 건강 상태는 의료진과 상담하세요.';
+    },
+    'char-count': function () {
+      var a = doc.getElementById('a'), d = doc.getElementById('d'); if (!a) return '';
+      var n = +(a.textContent || '0').replace(/[^0-9]/g, ''), bt = d ? +(d.textContent || '0').replace(/[^0-9]/g, '') : 0;
+      var t = n > 1000 ? '공백 포함 1,000자를 넘었어요. 지원 공고 기준(공백 포함/제외)을 확인하세요.' : n >= 500 ? '500~1,000자 구간이에요. 공백 제외 기준이면 숫자가 조금 달라져요.' : (n > 0 ? '500자 미만이에요. 자기소개서 기준이면 아직 여유가 있어요.' : '');
+      if (bt > 90) t += (t ? ' ' : '') + '90바이트를 넘어 LMS로 발송될 수 있어요.';
+      return t;
+    },
+    loan: function () {
+      var p = nval('P'), r = nval('R') / 1200, n = nval('N'); if (!(p > 0 && n >= 1 && r >= 0)) return '';
+      var m = r === 0 ? p / n : p * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+      var ratio = (m * n - p) / p * 100;
+      return ratio > 20 ? '총 이자가 원금의 ' + ratio.toFixed(1) + '%로 20%를 넘어요. 기간을 줄이거나 일부 상환을 검토해 보세요.' : '총 이자는 원금의 ' + ratio.toFixed(1) + '%예요. 중도상환수수료는 중도상환수수료 계산기로 확인하세요.';
+    },
+    netpay: function () {
+      var nt = nval('nt');
+      return nt >= 200000 ? '비과세 식대 월 20만 원을 반영했어요. 이보다 적게 넣었다면 과세 대상 급여가 늘어 세금이 조금 올라가요.' : '비과세 식대는 월 20만 원까지 가능해요. 식대를 따로 받는다면 비과세액을 넣어 보세요.';
+    },
+    severance: function () {
+      var out = doc.getElementById('res'); if (!out || !out.textContent) return '';
+      if (/1년 미만/.test(out.textContent)) return '재직 1년 미만이면 법정 퇴직금 대상이 아니에요.';
+      return '상여금·연차수당은 1년치의 3개월분을 3개월 임금에 더했는지 확인하세요. 퇴직소득세는 별도예요.';
+    },
+    ltv: function () {
+      var p = nval('p'), l = nval('l'), i = nval('i'), d = nval('d'); if (!(p > 0 && i > 0)) return '';
+      var lv = l / p * 100, ds = d / i * 100;
+      if (ds >= 40) return 'DSR이 ' + ds.toFixed(1) + '%로 40% 이상이에요. 다른 대출을 줄이면 추가 대출 여유가 생겨요.';
+      if (lv >= 70) return 'LTV가 ' + lv.toFixed(1) + '%로 70% 이상이에요. 담보 여유와 DSR을 함께 확인하세요.';
+      return 'LTV ' + lv.toFixed(1) + '%, DSR ' + ds.toFixed(1) + '%예요. 실제 한도는 지역·주택 수·은행 심사에 따라 달라요.';
+    },
+    sleep: function () {
+      var w = doc.getElementById('w'); if (!w || !w.value) return '';
+      return '성인 권장 수면은 7~9시간이에요. 5주기(7.5시간)가 그 가운데예요. 기상 시각을 바꾸면 다시 계산돼요.';
+    }
+  };
+  var noteSlug = file.replace('.html', '');
+  function addNote() {
+    var fn = NOTES[noteSlug]; if (!fn) return;
+    var txt = ''; try { txt = fn() || ''; } catch (e) { txt = ''; }
+    var old = doc.getElementById('rnote'); if (old) old.remove();
+    if (!txt) return;
+    var host = doc.getElementById('out') || doc.querySelector('.result') || $('main .card .grid');
+    if (!host) return;
+    var p = doc.createElement('p'); p.id = 'rnote'; p.className = 'rnote'; p.textContent = txt;
+    if (host.classList && host.classList.contains('grid')) host.insertAdjacentElement('afterend', p);
+    else host.insertAdjacentElement('afterend', p);
+  }
+  if (NOTES[noteSlug]) {
+    doc.addEventListener('input', function () { setTimeout(addNote, 0); }, true);
+    doc.addEventListener('change', function () { setTimeout(addNote, 0); }, true);
+    addNote();
+  }
+})();
+</script><!--/cj--></body></html>

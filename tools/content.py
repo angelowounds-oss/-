@@ -1,6 +1,6 @@
 """Long-form guide sections for core calculators. Example numbers were produced by running the pages themselves."""
 
-REVIEWED = "2026년 10월"
+REVIEWED = "2026년 12월"
 
 def _t(head, rows, label="예시 표"):
     h = "".join(f"<th>{c}</th>" for c in head)
@@ -725,3 +725,7 @@ GUIDES["stock"] = f"""
 </ul>
 {_note("투자 판단의 책임은 본인에게 있어요")}
 """
+
+# ---- 2026-12-21: growth expansion (deep guides, affiliate map, FAQ extras, cheongyak) ----
+from content_extra import GUIDES_EXTRA, COUPANG, AFF, FAQ_EXTRA
+GUIDES.update(GUIDES_EXTRA)

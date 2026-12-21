@@ -4020,5 +4020,261 @@
   "click": null,
   "name": "guide3-stock",
   "read": null
+ },
+ {
+  "slug": "cheongyak",
+  "inputs": {
+   "base": "2026-10-07",
+   "bdate": "2000-05-20",
+   "join": "2020-10-07",
+   "married": "no",
+   "allHome": "true"
+  },
+  "expect": [
+   "청약 가점 13점",
+   "무주택기간 0점 / 32",
+   "부양가족 5점 / 35",
+   "청약통장 8점 / 17"
+  ],
+  "click": null,
+  "name": "cy-under30-unmarried",
+  "read": null
+ },
+ {
+  "slug": "cheongyak",
+  "inputs": {
+   "base": "2026-10-07",
+   "bdate": "1998-01-01",
+   "join": "2018-01-01",
+   "married": "yes",
+   "allHome": "true",
+   "mdate": "2019-06-01"
+  },
+  "expect": [
+   "청약 가점 36점",
+   "무주택기간 16점 / 32",
+   "부양가족 10점 / 35",
+   "청약통장 10점 / 17"
+  ],
+  "click": null,
+  "name": "cy-married-before30",
+  "read": null
+ },
+ {
+  "slug": "cheongyak",
+  "inputs": {
+   "base": "2026-10-07",
+   "bdate": "1981-01-01",
+   "join": "2008-01-01",
+   "married": "no",
+   "allHome": "true"
+  },
+  "expect": [
+   "청약 가점 54점",
+   "무주택기간 32점 / 32",
+   "부양가족 5점 / 35",
+   "청약통장 17점 / 17"
+  ],
+  "click": null,
+  "name": "cy-15y-max",
+  "read": null
+ },
+ {
+  "slug": "cheongyak",
+  "inputs": {
+   "base": "2026-10-07",
+   "bdate": "1985-01-01",
+   "join": "2015-01-01",
+   "married": "no",
+   "allHome": "true",
+   "disposal": "2022-03-01"
+  },
+  "expect": [
+   "청약 가점 28점",
+   "무주택기간 10점 / 32",
+   "부양가족 5점 / 35",
+   "청약통장 13점 / 17"
+  ],
+  "click": null,
+  "name": "cy-disposal",
+  "read": null
+ },
+ {
+  "slug": "cheongyak",
+  "inputs": {
+   "base": "2026-10-07",
+   "bdate": "1990-01-01",
+   "join": "2010-01-01",
+   "married": "yes",
+   "allHome": "true",
+   "mdate": "2015-05-10",
+   "parents": "2",
+   "inlaws": "2",
+   "children": "1"
+  },
+  "expect": [
+   "청약 가점 76점",
+   "무주택기간 24점 / 32",
+   "부양가족 35점 / 35",
+   "청약통장 17점 / 17"
+  ],
+  "click": null,
+  "name": "cy-deps6-max",
+  "read": null
+ },
+ {
+  "slug": "cheongyak",
+  "inputs": {
+   "base": "2026-10-07",
+   "bdate": "2002-01-01",
+   "join": "2010-01-01",
+   "married": "no",
+   "allHome": "true",
+   "minorJoin": "yes"
+  },
+  "expect": [
+   "청약 가점 17점",
+   "무주택기간 0점 / 32",
+   "부양가족 5점 / 35",
+   "청약통장 12점 / 17"
+  ],
+  "click": null,
+  "name": "cy-minor-cap5",
+  "read": null
+ },
+ {
+  "slug": "cheongyak",
+  "inputs": {
+   "base": "2026-10-07",
+   "bdate": "1990-01-01",
+   "join": "2012-01-01",
+   "married": "yes",
+   "allHome": "true",
+   "mdate": "2015-05-10",
+   "spouseJoin": "3"
+  },
+  "expect": [
+   "청약 가점 51점",
+   "무주택기간 24점 / 32",
+   "부양가족 10점 / 35",
+   "청약통장 17점 / 17"
+  ],
+  "click": null,
+  "name": "cy-spouse-cap",
+  "read": null
+ },
+ {
+  "slug": "cheongyak",
+  "inputs": {
+   "base": "2026-10-07",
+   "bdate": "1990-01-01",
+   "join": "2026-06-01",
+   "married": "no",
+   "allHome": "true"
+  },
+  "expect": [
+   "청약 가점 20점",
+   "무주택기간 14점 / 32",
+   "부양가족 5점 / 35",
+   "청약통장 1점 / 17"
+  ],
+  "click": null,
+  "name": "cy-bank-under6mo",
+  "read": null
+ },
+ {
+  "slug": "cheongyak",
+  "inputs": {
+   "base": "2026-10-07",
+   "bdate": "1990-01-01",
+   "join": "2026-01-01",
+   "married": "no",
+   "allHome": "true"
+  },
+  "expect": [
+   "청약 가점 21점",
+   "무주택기간 14점 / 32",
+   "부양가족 5점 / 35",
+   "청약통장 2점 / 17"
+  ],
+  "click": null,
+  "name": "cy-bank-6to12mo",
+  "read": null
+ },
+ {
+  "slug": "cheongyak",
+  "inputs": {
+   "base": "2026-10-07",
+   "bdate": "1990-01-01",
+   "join": "2011-10-07",
+   "married": "no",
+   "allHome": "true"
+  },
+  "expect": [
+   "청약 가점 36점",
+   "무주택기간 14점 / 32",
+   "부양가족 5점 / 35",
+   "청약통장 17점 / 17"
+  ],
+  "click": null,
+  "name": "cy-bank-15y-boundary",
+  "read": null
+ },
+ {
+  "slug": "cheongyak",
+  "inputs": {
+   "base": "2026-10-07",
+   "bdate": "1990-01-01",
+   "join": "2011-10-08",
+   "married": "no",
+   "allHome": "true"
+  },
+  "expect": [
+   "청약 가점 35점",
+   "무주택기간 14점 / 32",
+   "부양가족 5점 / 35",
+   "청약통장 16점 / 17"
+  ],
+  "click": null,
+  "name": "cy-bank-14y11m",
+  "read": null
+ },
+ {
+  "slug": "cheongyak",
+  "inputs": {
+   "base": "2026-10-07",
+   "bdate": "1996-10-07",
+   "join": "2016-10-07",
+   "married": "no",
+   "allHome": "true"
+  },
+  "expect": [
+   "청약 가점 19점",
+   "무주택기간 2점 / 32",
+   "부양가족 5점 / 35",
+   "청약통장 12점 / 17"
+  ],
+  "click": null,
+  "name": "cy-age30-today",
+  "read": null
+ },
+ {
+  "slug": "cheongyak",
+  "inputs": {
+   "base": "2026-10-07",
+   "bdate": "1981-01-01",
+   "join": "2008-01-01",
+   "married": "no",
+   "allHome": "false"
+  },
+  "expect": [
+   "청약 가점 22점",
+   "무주택기간 0점 / 32",
+   "부양가족 5점 / 35",
+   "청약통장 17점 / 17"
+  ],
+  "click": null,
+  "name": "cy-allhome-unchecked",
+  "read": null
  }
 ]

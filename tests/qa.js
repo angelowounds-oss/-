@@ -18,6 +18,7 @@ const norm = s => s.replace(/\s+/g, ' ').trim();
       const el = p.locator('#' + id);
       const tag = await el.evaluate(e => e.tagName);
       if (tag === 'SELECT') await el.selectOption(v);
+      else if (await el.evaluate(e => e.type) === 'checkbox') { if (v === 'true') await el.check(); else await el.uncheck(); }
       else { await el.fill(v); await el.dispatchEvent('input'); }
     }
     if (c.click) await p.locator('main .card ' + c.click).first().click();

@@ -1,16 +1,32 @@
 #!/usr/bin/env python3
 """Generates site/*.html (new tools, index, about/terms, sitemap) and refreshes header/footer on existing pages.
 Run from repo root: python3 tools/build.py"""
-import json, re, glob, os
+import json, re, glob, os, datetime
+from html import unescape as hunesc
 
 SITE = (os.environ.get("SITE_URL") or "https://YOUR-DOMAIN.example").rstrip("/")
 ADSENSE = os.environ.get("ADSENSE_CLIENT", "").strip()      # ca-pub-XXXXXXXXXXXXXXXX
+ADSENSE_SLOT1 = os.environ.get("ADSENSE_SLOT1", "").strip()  # ad unit slot after result/feedback (before FAQ)
+ADSENSE_SLOT2 = os.environ.get("ADSENSE_SLOT2", "").strip()  # ad unit slot below related calculators
 GOATCOUNTER = os.environ.get("GOATCOUNTER_CODE", "").strip()  # e.g. mysite -> mysite.goatcounter.com
 CONTACT = os.environ.get("CONTACT_EMAIL", "").strip()
 FEEDBACK_URL = os.environ.get("FEEDBACK_URL", "").strip()  # e.g. a Google Form link
 FONT_URL = "https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
-AD = '<div class="ad"><!-- AdSense 승인 후 여기에 광고 코드 삽입 --></div>'
+BUILD_DATE = os.environ.get("BUILD_DATE") or datetime.date.today().isoformat()
+AD = ''  # legacy name kept for build_en compatibility; ad slots are placed by inject_common()
+
+
+def ad_slot(n):
+    """AdSense unit. Rendered only when ADSENSE_CLIENT and the unit slot id are set."""
+    if not ADSENSE:
+        return ""
+    slot = ADSENSE_SLOT1 if n == 1 else ADSENSE_SLOT2
+    if not slot:
+        return ""
+    return (f'<div class="ad adslot{n}"><ins class="adsbygoogle" style="display:block" data-ad-client="{ADSENSE}" '
+            f'data-ad-slot="{slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>'
+            '<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>')
 ALT = set()        # slugs that exist in both the Korean and English editions (hreflang pairs)
 EN_PAGES = []      # English page paths for the sitemap
 # UI strings that differ per language (build_en.py overrides these)
@@ -806,6 +822,7 @@ REG.append(("habit", "습관 기록장", "fun", "한 달 습관 체크와 연속
 REG.append(("roulette", "메뉴 룰렛", "play", "오늘 뭐 먹지 돌려보기"))
 REG.append(("ladder", "사다리타기", "play", "이름과 결과 연결하기"))
 REG.append(("quiz", "소비 유형 테스트", "play", "8문항으로 보는 내 소비 성향"))
+REG.append(("cheongyak", "청약 가점 계산기", "life", "84점 만점 즉시 계산"))
 
 # ---------- rendering ----------
 HELPERS = r'''const X=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -821,18 +838,32 @@ const _t=new Date();const TODAY=_t.getFullYear()+'-'+pad(_t.getMonth()+1)+'-'+pa
 
 def nav():
     return ('<header><a href="index.html" class="logo">간편계산기</a><nav><a href="index.html#mz">갓생</a><a href="index.html#play">놀이</a><a href="index.html#student">대학생 필수</a>'
-            '<a href="index.html#all">전체 계산기</a><a href="about.html">소개</a><a href="en/" lang="en" hreflang="en">English</a></nav></header>')
+            '<a href="index.html#courses">코스</a><a href="index.html#all">전체 계산기</a><a href="about.html">소개</a><a href="en/" lang="en" hreflang="en">English</a></nav></header>')
 
 FOOT = ('<footer><span class="note">계산 결과는 참고용이에요. 큰 돈은 꼭 한 번 더 확인! 입력한 값은 서버로 전송되지 않아요.</span>'
         '<span class="theme" role="group" aria-label="포인트 색 고르기">포인트 색 <button type="button" data-c="#c8f542" aria-label="라임"></button><button type="button" data-c="#ffe14d" aria-label="노랑"></button>'
         '<button type="button" data-c="#7ee0ff" aria-label="하늘"></button><button type="button" data-c="#ff9ec7" aria-label="핑크"></button></span>'
         '<button type="button" class="modebtn">화면 자동</button>'
-        '<span class="fl"><a href="about.html">소개</a><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a></span></footer>')
+        '<span class="fl"><a href="about.html">소개</a><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a><a href="saju-tarot/">사주·타로</a></span></footer>')
 
 def related(slug, cat):
     r = [(s, t) for s, t, c, _ in REG if c == cat and s != slug][:4]
     if not r: return ""
     return f'<h2>{STR["related"]}</h2><div class="tools">' + "".join(f'<a href="{s}.html">{t}</a>' for s, t in r) + "</div>"
+
+def aff_html(slug):
+    """Contextual Coupang Partners card (Korean edition only)."""
+    if STR["lang"] != "ko":
+        return ""
+    keys = [k for k in (AFF.get(slug) or []) if k in COUPANG]
+    if not keys:
+        return ""
+    links = "".join(f'<a href="{COUPANG[k]}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 {k} 찾아보기 →</a>' for k in keys)
+    return ('<!--aff--><aside class="aff" aria-label="이 계산기와 함께 쓰는 것">'
+            '<h2>이 계산기와 함께 쓰는 것</h2>'
+            f'<div class="aff-links">{links}</div>'
+            '<p class="aff-note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡에서 확인하세요.</p>'
+            '</aside><!--/aff-->')
 
 def render_input(i):
     if i["t"] == "number":
@@ -862,6 +893,8 @@ def faq_ld(faq):
 
 def shell(fn, title, desc, h1, main, script="", hero=False):
     bcls = ' class="home"' if hero else ''
+    if 'IDS=[' in script:
+        bcls += ' data-hashsync="1"'
     h1tag = ('<h1 class="sr">' + h1 + '</h1>') if hero else ('<h1>' + h1 + '</h1>')
     return f'''<!doctype html>
 <html lang="{STR['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -869,9 +902,7 @@ def shell(fn, title, desc, h1, main, script="", hero=False):
 <link rel="stylesheet" href="style.css"></head><body{bcls}>
 {nav()}
 <main>{h1tag}
-{AD}
 {main}
-{AD}
 </main>
 {FOOT}
 {script}</body></html>'''
@@ -884,6 +915,7 @@ def render_tool(t):
     inputs = "".join(render_input(i) for i in t["inputs"])
     btn = f'<button onclick="run()">{t["button"]}</button>' if t["button"] else ""
     main = (f'<div class="card">{inputs}{btn}<div class="result" id="res"></div></div>'
+            f'{aff_html(t["slug"])}'
             f'{t["body"]}{faq_html(t["faq"])}{related(t["slug"], t["cat"])}')
     blank, neg, bad = STR["blank"], STR["neg"], STR["bad"]
     script = f'''<script>{HELPERS}
@@ -927,10 +959,38 @@ MZ = [
     ("challenge", "✓", "무지출 기록장", "매일 체크하고 절약액 확인", "#b9f27a", "1.2deg"),
 ]
 
+COURSES = [
+    ("course-firstsalary", "사회초년생 첫 월급 코스", "월급날부터 퇴직까지, 돈이 새는 곳을 순서대로 점검해요.",
+     ["netpay", "salary", "wage", "annualleave", "severance", "withholding"],
+     "첫 월급을 받으면 세전 연봉과 통장에 찍히는 실수령액의 차이부터 이해하는 게 좋아요. 시급·주휴수당, 연차, 퇴직금, 원천징수를 차례로 확인하면 회사가 무엇을 떼고 무엇을 주는지 보여요."),
+    ("course-move", "이사·전세 코스", "평수 확인부터 전세·월세 비교, 대출 한도, 중도상환까지 다섯 단계.",
+     ["pyeong", "jeonse", "ltv", "rentratio", "prepay"],
+     "이사나 전세 계약 전에 평수와 면적 표기를 이해하고, 전월세 전환율로 월세를 비교하고, LTV·DSR과 월세 부담률로 무리 없는 선을 잡아 보세요."),
+    ("course-invest", "투자 첫걸음 코스", "복리·CAGR·배당·물가·FIRE까지 투자 계산의 기본기.",
+     ["compound", "cagr", "dividend", "inflation", "fire"],
+     "투자 금액이 시간과 수익률에 따라 어떻게 달라지는지 복리로 확인하고, 기간이 다른 투자 수익률은 CAGR로 비교하세요. 은퇴자금(FIRE)까지 이어서 계산해 보세요."),
+    ("course-health", "건강 관리 코스", "BMI부터 수면까지 다섯 개 숫자로 내 몸을 점검해요.",
+     ["bmi", "bmr", "protein", "water", "sleep"],
+     "체질량지수와 기초대사량으로 현재 상태를 보고, 단백질·수분 섭취와 수면 주기를 함께 점검해 보세요."),
+    ("course-study", "대학생·취업 준비 코스", "학점·글자수·D-day·영업일·근무시간을 한 번에.",
+     ["gpa", "char-count", "dday", "bizdays", "timediff"],
+     "학점 관리, 자기소개서 글자수, 시험·마감 D-day, 영업일, 아르바이트 근무시간까지 학교와 취업에 필요한 계산을 모았어요."),
+]
+COURSE_SLUGS = {c[0] for c in COURSES}
+
+def courses_for(slug):
+    return [(c[0], c[1]) for c in COURSES if slug in c[3]]
+
+
 def render_index():
     by = {k: [] for k, _ in CATS}
     for s, ti, c, d in REG: by[c].append((s, ti, d))
     n = len(REG)
+    tmap = {s: ti for s, ti, _, _ in REG}
+    courses_cards = "".join(
+        f'<a class="course-card" href="{cs}.html"><b>{ct}</b><span>{cl}</span>'
+        f'<em>{len(csl)}단계 · {tmap.get(csl[0], csl[0])} → {tmap.get(csl[-1], csl[-1])}</em></a>'
+        for cs, ct, cl, csl, _ in COURSES)
     stu = "".join(f'<a href="{s}.html" class="press" style="--bg:{bg};--t:{tl}"><span class="gl">{g}</span><b>{nm}</b><span>{d}</span></a>'
                   for s, g, nm, d, bg, tl in STUDENT)
     mzs = "".join(f'<a href="{s}.html" class="press" style="--bg:{bg};--t:{tl}"><span class="gl">{g}</span><b>{nm}</b><span>{d}</span></a>'
@@ -960,6 +1020,10 @@ def render_index():
             f'<div class="stu">{plays}</div></section>'
             '<section id="student"><div class="sec-h"><h2>대학생 필수 계산기</h2><span class="note-hand">시험기간에 제일 많이 눌러요</span></div>'
             f'<div class="stu">{stu}</div></section>'
+            '<section id="courses"><div class="sec-h"><h2>상황별 코스</h2><span class="note-hand">처음이면 이 순서대로</span></div>'
+            f'<div class="course-cards">{courses_cards}</div></section>'
+            '<section id="saju"><div class="sec-h"><h2>운세·타로 웹앱</h2><span class="note-hand">재미로 보는 사주와 타로</span></div>'
+            '<div class="stu"><a href="saju-tarot/" class="press" style="--bg:#e8c47c;--t:-1deg"><span class="gl">☾</span><b>사주·타로 운세</b><span>간이 만세력과 타로 세 장</span></a></div></section>'
             '<section id="all"><div class="sec-h"><h2>전체 계산기</h2><span class="note-hand">분야별로 쭉 훑어보기</span></div>'
             '<div id="empty" hidden>검색 결과가 없습니다. 다른 단어로 찾아보세요.</div>'
             f'<div class="groups">{groups}</div></section>')
@@ -967,7 +1031,7 @@ def render_index():
 function apply(){const s=q.value.trim().toLowerCase();let any=false;
 document.querySelectorAll('#all .pill').forEach(a=>{const ok=!s||(a.dataset.q||'').toLowerCase().includes(s);a.hidden=!ok;if(ok)any=true});
 document.querySelectorAll('.grp').forEach(g=>{g.hidden=[...g.querySelectorAll('.pill')].every(r=>r.hidden);if(s)g.open=true});
-document.getElementById('empty').hidden=any;document.getElementById('student').hidden=!!s;document.getElementById('mz').hidden=!!s;document.getElementById('play').hidden=!!s;document.getElementById('mine').hidden=!!s||!document.getElementById('minelist').children.length;document.querySelector('.feat').hidden=!!s}
+document.getElementById('empty').hidden=any;document.getElementById('student').hidden=!!s;document.getElementById('mz').hidden=!!s;document.getElementById('play').hidden=!!s;document.getElementById('courses').hidden=!!s;document.getElementById('saju').hidden=!!s;document.getElementById('mine').hidden=!!s||!document.getElementById('minelist').children.length;document.querySelector('.feat').hidden=!!s}
 q.addEventListener('input',apply);
 if(window.matchMedia&&matchMedia('(max-width:640px)').matches)document.querySelectorAll('.grp').forEach((g,i)=>{if(i>1)g.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}})})();</script>'''
@@ -1032,11 +1096,144 @@ def custom_pages():
          "<h2>이렇게 써요</h2><p>한 가지 습관을 정하고 한 날을 지킬 때마다 날짜를 눌러 체크하세요. 오늘까지만 체크할 수 있고, 연속 일수와 달성률이 바로 계산돼요. 달이 바뀌면 새 달력으로 시작해요.</p>",
          [("여러 습관을 기록할 수 있나요?", "현재는 한 달에 한 가지 습관만 기록해요. 이름을 바꾸면 같은 달력의 이름만 바뀝니다."), ("기록이 사라졌어요", "브라우저 데이터를 지우거나 시크릿 창을 쓰면 보이지 않을 수 있어요.")], "habit.js")
 
+CHEONGYAK_JS = r'''(function(){
+var $=function(id){return document.getElementById(id)};
+var IDS=['base','bdate','married','mdate','disposal','allHome','parents','inlaws','children','join','minorJoin','spouseJoin'];
+function pad(n){return String(n).padStart(2,'0')}
+function fmt(d){return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()}
+function parse(s){if(!s)return null;var a=s.split('-').map(Number);if(a.length!==3||isNaN(a[0])||isNaN(a[1])||isNaN(a[2]))return null;var d=new Date(a[0],a[1]-1,a[2]);if(d.getMonth()!==a[1]-1||d.getDate()!==a[2])return null;return d}
+function addYears(d,n){var r=new Date(d.getFullYear()+n,d.getMonth(),d.getDate());if(r.getMonth()!==d.getMonth())r=new Date(d.getFullYear()+n,d.getMonth()+1,0);return r}
+function fullMonths(a,b){if(!a||!b||b<a)return 0;var m=(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth());if(b.getDate()<a.getDate())m--;return m<0?0:m}
+function fullYears(a,b){return Math.floor(fullMonths(a,b)/12)}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function tenYearsAgo(){var d=new Date();d.setFullYear(d.getFullYear()-10);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function val(i){var e=$(i);return e.type==='checkbox'?(e.checked?'1':'0'):e.value}
+function save(){try{history.replaceState(null,'','#'+IDS.map(function(i){return i+'='+encodeURIComponent(val(i))}).join('&'))}catch(e){}}
+function load(){try{var h=location.hash.slice(1);if(h.indexOf('=')<0)return;var o={};h.split('&').forEach(function(p){var kv=p.split('=');o[kv[0]]=decodeURIComponent(kv[1]||'')});IDS.forEach(function(i){var e=$(i);if(!(i in o))return;if(e.type==='checkbox')e.checked=(o[i]==='1'||o[i]===true);else e.value=o[i]})}catch(e){}}
+function sync(){$('mdate').disabled=$('married').value!=='yes';$('inlaws').disabled=$('married').value!=='yes'}
+function calc(){
+  var base=parse($('base').value),bdate=parse($('bdate').value),join=parse($('join').value),res=$('res');
+  if(!base||!bdate||!join){res.innerHTML='<small>기준일·생년월일·청약통장 가입일을 입력해 주세요.</small>';return}
+  if(bdate>base||join>base){res.innerHTML='<small>날짜를 다시 확인해 주세요. 생년월일과 가입일은 기준일보다 앞서야 해요.</small>';return}
+  var married=$('married').value==='yes',mdate=parse($('mdate').value);
+  if(married&&!mdate){res.innerHTML='<small>혼인신고일을 입력해 주세요.</small>';return}
+  var age30=addYears(bdate,30),start=age30;
+  if(married&&mdate&&mdate<age30)start=mdate;
+  var disposal=parse($('disposal').value);
+  if(disposal&&disposal>start)start=disposal;
+  var allHome=$('allHome').checked,under30Unmarried=!married&&base<age30;
+  var hScore=0,hNote='',hNext='';
+  if(!allHome){hNote='세대 전원 무주택 요건을 충족해야 점수가 인정돼요.'}
+  else if(under30Unmarried||start>base){hNote='만 30세 미만 미혼 무주택자는 0점이에요.'}
+  else{var hy=fullYears(start,base);hScore=hy>=15?32:2*(hy+1);hNote=fmt(start)+'부터 '+hy+'년 '+(fullMonths(start,base)%12)+'개월'+(hScore>=32?' · 만점':'')}
+  if(allHome&&under30Unmarried){hNext='만 30세까지 '+Math.max(0,Math.round((age30-base)/864e5))+'일 ('+fmt(age30)+')'}
+  else if(allHome&&start<=base&&hScore<32){var ny=addYears(start,fullYears(start,base)+1);hNext='다음 +2점까지 '+Math.max(0,Math.round((ny-base)/864e5))+'일 ('+fmt(ny)+')'}
+  var parents=Math.max(0,Math.floor(+$('parents').value||0));
+  var inlaws=married?Math.max(0,Math.floor(+$('inlaws').value||0)):0;
+  var children=Math.max(0,Math.floor(+$('children').value||0));
+  var dep=(married?1:0)+parents+inlaws+children;
+  var dScore=Math.min(35,5+5*dep);
+  var dNote='합계 '+dep+'명 (배우자 '+(married?1:0)+' · 직계존속 '+parents+' · 배우자 직계존속 '+inlaws+' · 직계비속 '+children+')';
+  var dAdvice=dScore>=35?'부양가족 만점이에요.':'1명 늘 때마다 +5점 (다음 목표 '+Math.min(6,dep+1)+'명 → '+Math.min(35,5+5*(dep+1))+'점)';
+  var minor=$('minorJoin').value==='yes',credited=0;
+  if(minor){var age19=addYears(bdate,19);if(join<age19){credited=Math.min(60,fullMonths(join,age19))+fullMonths(age19,base)}else{credited=fullMonths(join,base)}}
+  else{credited=fullMonths(join,base)}
+  var own=credited<6?1:(credited<12?2:Math.min(17,2+Math.floor(credited/12)));
+  var sp=married?(+$('spouseJoin').value||0):0;
+  var jScore=Math.min(17,own+sp);
+  var jNote=fmt(join)+' 가입 · 인정 '+(Math.floor(credited/12))+'년 '+(credited%12)+'개월'+(minor?' (미성년 기간 최대 5년 반영)':'');
+  var jNext='';
+  if(jScore<17){var th=credited<6?6:(credited<12?12:(Math.floor(credited/12)+1)*12);jNext='다음 +1점까지 약 '+(th-credited)+'개월'}
+  var total=hScore+dScore+jScore,pct=Math.min(100,total/84*100);
+  var cautions=[];
+  if(!allHome)cautions.push('세대원 전원이 무주택이어야 무주택기간 점수가 인정돼요.');
+  if(under30Unmarried)cautions.push('만 30세 미만 미혼은 무주택기간 0점이에요. 30세 전 혼인신고를 했다면 혼인신고일부터 기산해요.');
+  if(disposal)cautions.push('주택을 처분한 적이 있으면 처분 후 무주택이 된 날과 만 30세 중 늦은 날부터 다시 세요.');
+  if(minor)cautions.push('미성년 가입기간은 최대 5년까지만 인정돼요(2023.12.31 이전 인정분 2년 등 경과 규정 있음).');
+  if(married&&sp>0)cautions.push('배우자 통장 가입기간은 50%, 최대 3점까지만 합산돼요(합계 17점 상한).');
+  cautions.push('과거 2년 이내 가점제 당첨 세대, 1호·1세대 주택 소유 세대 등은 가점제 대상에서 제외(추첨제)될 수 있어요.');
+  var tip=total>=70?'상위권 점수예요. 남은 점수는 천천히 쌓고 청약통장·부양가족 요건을 정확히 확인하세요.':total>=50?'중간권이에요. 부양가족과 통장 가입기간은 시간이 지나면 올라갑니다.':'기본 점수부터 차근차근 쌓아 보세요. 만 30세·통장 가입기간은 시간이 지나면 자연히 오릅니다.';
+  res.innerHTML='<div class="cy-total"><span>청약 가점</span><b>'+total+'점</b><span class="cy-max">/ 84점</span></div>'+'<div class="cy-gauge" role="img" aria-label="84점 만점에 '+total+'점"><i style="width:'+pct.toFixed(1)+'%"></i></div>'+'<ul class="cy-list">'+'<li><span>무주택기간</span><b>'+hScore+'점</b><em>/ 32</em><small>'+hNote+(hNext?' · '+hNext:'')+'</small></li>'+'<li><span>부양가족</span><b>'+dScore+'점</b><em>/ 35</em><small>'+dNote+' · '+dAdvice+'</small></li>'+'<li><span>청약통장</span><b>'+jScore+'점</b><em>/ 17</em><small>'+jNote+(jNext?' · '+jNext:'')+'</small></li>'+'</ul>'+'<p class="cy-advice">'+tip+'</p>'+'<ul class="cy-warn">'+cautions.map(function(c){return '<li>'+c+'</li>'}).join('')+'</ul>'+'<p class="cy-src">기준: 주택공급에 관한 규칙 별표 1(2026.11.24 개정) · 공식 기관이 아니며 최종 가점은 청약홈(applyhome.co.kr)·해당 은행에서 확인하세요.</p>';
+  save();
+}
+$('base').value=todayStr();
+if(!$('join').value)$('join').value=tenYearsAgo();
+load();
+sync();
+IDS.forEach(function(i){var e=$(i);e.addEventListener('input',function(){sync();calc()});e.addEventListener('change',function(){sync();calc()})});
+$('married').addEventListener('change',function(){if($('married').value!=='yes'){$('mdate').value='';$('inlaws').value=0}sync();calc()});
+window.addEventListener('hashchange',function(){load();sync();calc()});
+calc();
+})();'''
+
+
+def cheongyak_page():
+    faq = [
+        ("가점제 적용 비율은 어떻게 되나요?", "민영주택 85㎡ 이하는 가점 40%·추첨 60%, 85㎡ 초과는 가점 30%·추첨 70%가 일반적이에요. 투기과열지구 등에서는 가점 비율이 달라질 수 있어요."),
+        ("만 30세 미만이면 무주택기간 점수는요?", "미혼이면 0점이에요. 만 30세 생일부터 기산하고, 30세 전에 혼인신고를 했다면 혼인신고일부터 기산해요."),
+        ("배우자 통장 가입기간도 합산되나요?", "배우자 가입기간의 50%, 최대 3점까지 합산하고 두 사람 합계는 17점을 넘을 수 없어요."),
+        ("미성년 때 가입한 기간은 모두 인정되나요?", "최대 5년까지만 인정돼요(2024.7.1 시행). 2023.12.31 이전에 인정된 기간은 2년 등 경과 규정이 있어요."),
+        ("무주택기간은 언제부터 세나요?", "원칙적으로 만 30세부터예요. 주택을 소유했던 적이 있으면 처분 후 무주택이 된 날과 만 30세 중 늦은 날부터 세고, 세대원 전원이 무주택이어야 해요."),
+        ("특별공급과 가점제는 무엇이 다른가요?", "가점제는 점수로 당첨자를 가리는 일반공급 방식이고, 특별공급은 신혼부부·생애최초 등 자격별 별도 기준을 써요. 국민주택은 순차제·추첨 등 별도 방식이에요."),
+    ]
+    main = ('<p class="lead">만 30세·혼인·가입일을 넣으면 <b>무주택기간 32점 + 부양가족 35점 + 청약통장 17점</b>을 바로 계산해요. 입력값은 이 브라우저 밖으로 나가지 않아요.</p>'
+            '<div class="card cy-form"><div class="cy-grid">'
+            '<div><label for="base">기준일 (입주자모집공고일)</label><input type="date" id="base"></div>'
+            '<div><label for="bdate">생년월일 (양력)</label><input type="date" id="bdate" value="1996-03-01"></div>'
+            '<div><label for="married">혼인 여부</label><select id="married"><option value="no">미혼</option><option value="yes">기혼</option></select></div>'
+            '<div><label for="mdate">혼인신고일 (기혼일 때)</label><input type="date" id="mdate" disabled></div>'
+            '<div><label for="disposal">주택 처분일 (처분 이력 있으면)</label><input type="date" id="disposal"></div>'
+            '<div><label for="join">청약통장 가입일 (순위기산일)</label><input type="date" id="join"></div>'
+            '<div><label for="parents">직계존속 수 (3년 이상 등재)</label><input type="number" id="parents" value="0" min="0" step="1"></div>'
+            '<div><label for="inlaws">배우자 직계존속 수 (3년 이상 등재)</label><input type="number" id="inlaws" value="0" min="0" step="1" disabled></div>'
+            '<div><label for="children">미혼 직계비속 수 (30세 이상은 1년 이상 등재)</label><input type="number" id="children" value="0" min="0" step="1"></div>'
+            '<div><label for="minorJoin">미성년 가입 여부</label><select id="minorJoin"><option value="no">성인 된 뒤 가입</option><option value="yes">미성년 때 가입 (최대 5년 인정)</option></select></div>'
+            '<div><label for="spouseJoin">배우자 통장 가입기간 점수</label><select id="spouseJoin"><option value="0">0점 (없음)</option><option value="1">1점</option><option value="2">2점</option><option value="3">3점 (최대)</option></select></div>'
+            '</div>'
+            '<label class="cy-check"><input type="checkbox" id="allHome" checked> 세대원 전원 무주택이에요</label>'
+            '<div class="result" id="res" aria-live="polite"></div></div>'
+            '<h2>가점제 적용 비율</h2><p>민영주택 85㎡ 이하는 가점 40%·추첨 60%, 85㎡ 초과는 가점 30%·추첨 70%가 일반적이에요. 투기과열지구 등에서는 비율이 달라질 수 있어요.</p>'
+            + faq_html(faq) + related("cheongyak", "life"))
+    script = '<script>' + CHEONGYAK_JS + '</script><script type="application/ld+json">' + faq_ld(faq) + '</script>'
+    write("cheongyak.html", shell("cheongyak.html", "청약 가점 계산기 2027 — 84점 만점 즉시 계산 (무주택·부양가족·통장)", "무주택기간·부양가족·청약통장 가입기간으로 청약 가점을 84점 만점으로 즉시 계산합니다. 주택공급에 관한 규칙 별표 1(2026.11.24 개정) 기준.", "청약 가점 계산기", main, script))
+
+
+def render_courses():
+    tmap = {s: (t, d) for s, t, c, d in REG}
+    for slug, title, line, slugs, intro in COURSES:
+        steps = ""
+        for i, s in enumerate(slugs, 1):
+            t, d = tmap.get(s, (s, ""))
+            steps += f'<li><a href="{s}.html"><b>{t}</b><span>{d}</span></a></li>'
+        others = "".join(f'<a href="{cs}.html">{ct}</a>' for cs, ct, *_ in COURSES if cs != slug)
+        names = " → ".join(tmap.get(s, (s, ""))[0] for s in slugs)
+        faq = [(f"{title}은 어떤 순서로 보나요?", f"앞 단계에서 나온 숫자를 다음 계산기에 이어서 넣어 보세요. {names} 순서예요."),
+               ("계산 결과는 저장되나요?", "입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산돼요. 공유 링크에는 입력값이 함께 담길 수 있으니 민감한 숫자는 주의하세요.")]
+        main = (f'<p class="lead">{intro}</p>'
+                f'<div class="card course-card"><h2 style="margin-top:0">코스 순서</h2><ol class="course-steps">{steps}</ol></div>'
+                f'{faq_html(faq)}<h2>{STR["related"]}</h2><div class="tools">{others}<a href="index.html#courses">전체 코스</a><a href="index.html#all">전체 계산기</a></div>')
+        script = '<script type="application/ld+json">' + faq_ld(faq) + '</script>'
+        write(slug + ".html", shell(slug + ".html", title + " - 간편계산기 코스", line, title, main, script))
+
+
+def not_found_page():
+    if STR["lang"] != "ko":
+        return
+    main = ('<div class="card"><h2 style="margin-top:0">페이지를 찾을 수 없어요</h2>'
+            '<p>주소가 바뀌었거나 없어졌을 수 있어요. 아래에서 원하는 계산기를 찾아보세요.</p>'
+            '<div class="tools"><a href="index.html">전체 계산기</a><a href="cheongyak.html">청약 가점 계산기</a><a href="saju-tarot/">사주·타로 운세</a>'
+            '<a href="netpay.html">연봉 실수령액</a><a href="bmi.html">BMI</a><a href="loan.html">대출 이자</a></div></div>')
+    write("404.html", shell("404.html", "페이지를 찾을 수 없음 - 간편계산기", "요청한 페이지를 찾을 수 없습니다. 간편계산기 전체 계산기에서 찾아보세요.", "페이지를 찾을 수 없어요", main))
+    write("saju-tarot.html", '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=saju-tarot/">'
+          f'<link rel="canonical" href="{SITE}/saju-tarot/"><title>사주·타로 운세로 이동</title></head><body><p><a href="saju-tarot/">사주·타로 운세로 이동</a></p></body></html>')
+
+
 def static_pages():
     write("about.html", shell("about.html", "소개 - 간편계산기", "간편계산기 서비스 소개", "소개",
         '<div class="card"><p>간편계산기는 일상에서 자주 필요한 계산을 가입 없이 바로 할 수 있도록 만든 무료 계산기 모음입니다. 모든 계산은 이용자의 브라우저에서 처리되며 입력값을 서버에 저장하지 않습니다.</p>'
         '<p>계산 결과는 참고용입니다. 세금, 급여, 퇴직금, 대출 등 금액이 큰 사안은 반드시 관련 기관이나 전문가에게 확인하세요. 법령과 요율은 바뀔 수 있으며, 잘못된 계산을 발견하면 알려주시면 고치겠습니다.</p>'
         '<h2>계산 기준은 이렇게 관리해요</h2><p>핵심 계산기에는 계산 공식, 실제 예시, 작성 기준일을 함께 적어 두었습니다. 이 사이트의 계산은 공식 발표와 공개된 제도를 바탕으로 작성한 참고용이며, 세무사·노무사 등 전문가의 검수를 받지 않았습니다. 세율과 보험 요율처럼 해마다 바뀌는 값은 화면에서 직접 고칠 수 있게 만들고 예시값임을 표시했습니다.</p>'
+        '<p class="reviewed">작성 기준일: 2026년 12월</p>'
         + (f'<h2>문의</h2><p>오류 제보와 제안은 <b>{CONTACT}</b>로 보내 주세요.</p>' if CONTACT else '') + '</div>'))
     privacy = ('<div class="card"><h2 style="margin-top:0">수집하는 정보</h2><p>간편계산기는 회원가입이 없고, 계산기에 입력한 값을 서버로 보내거나 저장하지 않습니다. 모든 계산은 이용자의 브라우저 안에서 처리됩니다.</p>'
         '<h2>브라우저에 저장되는 정보</h2><p>즐겨찾기, 최근 본 계산기, 포인트 색과 화면 모드, 무지출·습관 기록장의 체크 기록은 이용자의 브라우저 저장소(localStorage)에만 저장됩니다. 브라우저 데이터를 지우면 함께 사라지며 운영자는 이 정보를 볼 수 없습니다.</p>'
@@ -1054,7 +1251,51 @@ def static_pages():
 
 COMMON_JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "common.js"), encoding="utf-8").read()
 
-from content import GUIDES
+from content import GUIDES, AFF, COUPANG, FAQ_EXTRA
+SKIP_CHROME = {"index.html", "about.html", "terms.html", "privacy.html", "404.html", "saju-tarot.html"}
+
+
+def insert_after_first_card(s, block):
+    """Insert an HTML block right after the first <div class="card">...</div> block."""
+    m = re.search(r'<div class="card"[^>]*>', s)
+    if not m:
+        return s
+    i = m.end(); depth = 1
+    for t in re.finditer(r'<div\b|</div>', s[i:]):
+        depth += 1 if t.group(0) == '<div' else -1
+        if depth == 0:
+            end = i + t.end()
+            return s[:end] + block + s[end:]
+    return s
+
+
+def extend_faq(s, extra):
+    """Append extra Q&A to .faq-block and rebuild the FAQPage JSON-LD."""
+    m = re.search(r'<div class="faq-block">(.*?)</div>', s, re.S)
+    if not m:
+        return s
+    block = m.group(0)
+    existing = re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>', block, re.S)
+    have = {hunesc(q).strip() for q, _ in existing}
+    add = [(q, a) for q, a in extra if q not in have]
+    if not add:
+        return s
+    new_block = block[:-6] + "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in add) + "</div>"
+    s = s.replace(block, new_block, 1)
+    pairs = [(hunesc(q).strip(), hunesc(a).strip()) for q, a in existing] + add
+    pairs = [(re.sub(r"<[^>]+>", "", q), re.sub(r"<[^>]+>", "", a)) for q, a in pairs]
+    ld = faq_ld(pairs)
+    s = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)',
+               lambda mm: mm.group(1) + ld + mm.group(3) if '"FAQPage"' in mm.group(2) else mm.group(0), s, count=1, flags=re.S)
+    return s
+
+
+def courses_block(slug):
+    cs = courses_for(slug)
+    if not cs:
+        return ""
+    links = "".join(f'<a href="{c}.html">{t}</a>' for c, t in cs)
+    return f'<!--course--><h2>이 계산기가 들어간 코스</h2><div class="tools course-inline">{links}</div><!--/course-->'
 
 def head_block(fn, s):
     title = re.search(r"<title>(.*?)</title>", s, re.S).group(1)
@@ -1081,31 +1322,56 @@ def head_block(fn, s):
     return "<!--hd-->" + "".join(h) + "<!--/hd-->"
 
 def inject_common():
+    KO = STR["lang"] == "ko"
     for fn in glob.glob(os.path.join(OUT, "*.html")):
         s = open(fn, encoding="utf-8").read()
         b = os.path.basename(fn)
         if "<title>" not in s: continue  # e.g. Search Console ownership files
+        slug = b[:-5]
+        # drop the old empty ad placeholders; new slots are added below only when configured
+        s = re.sub(r'\s*(?:<!--ad[12]-->)?<div class="ad">(?:<!-- AdSense 승인 후 여기에 광고 코드 삽입 -->|<!-- ad slot -->)\s*</div>(?:<!--/ad[12]-->)?', "", s)
+        s = re.sub(r'\s*<!--ad[12]-->.*?<!--/ad[12]-->', "", s, flags=re.S)
         s = re.sub(r"<!--hd-->.*?<!--/hd-->", "", s, flags=re.S)
         s = re.sub(r'<link rel="canonical"[^>]*>\n?', "", s)
         s = s.replace('<link rel="stylesheet" href="style.css">', head_block(b, s) + '<link rel="stylesheet" href="style.css">', 1)
         s = re.sub(r"<!--guide-->.*?<!--/guide-->", "", s, flags=re.S)
-        slug = b[:-5]
+        if KO and slug in FAQ_EXTRA:
+            s = extend_faq(s, FAQ_EXTRA[slug])
+        if KO and slug in AFF and "<!--aff-->" not in s:
+            s = insert_after_first_card(s, aff_html(slug))
         if slug in ALT and slug != "index":
             s = s.replace('href="en/" lang="en"', f'href="en/{b}" lang="en"').replace('href="../" lang="ko"', f'href="../{b}" lang="ko"')
         s = re.sub(r"<!--fb-->.*?<!--/fb-->", "", s, flags=re.S)
-        if b not in ("index.html", "about.html", "terms.html", "privacy.html"):
+        if slug in GUIDES:
+            g = '<!--guide--><section class="guide">' + GUIDES[slug] + '</section><!--/guide-->'
+            s = s.replace('<div class="faq-block">', g + '<div class="faq-block">', 1) if '<div class="faq-block">' in s else s
+        is_course = slug in COURSE_SLUGS or slug.startswith("course-")
+        if b not in SKIP_CHROME and not is_course:
             fb = ('<!--fb--><div class="fb" data-slug="' + slug + '"><span class="fbq">' + STR["fbq"] + '</span>'
                   '<button type="button" data-v="up">' + STR["fb_up"] + '</button><button type="button" data-v="down">' + STR["fb_down"] + '</button>'
                   + (f'<a href="{FEEDBACK_URL}" target="_blank" rel="noopener">' + STR["fb_link"] + '</a>' if FEEDBACK_URL else '')
                   + '<span class="fbt" role="status"></span></div><!--/fb-->')
             rel = "<h2>" + STR["related"] + "</h2>"
-            if rel in s:
+            if '<div class="faq-block">' in s:
+                s = s.replace('<div class="faq-block">', fb + '<div class="faq-block">', 1)
+            elif rel in s:
                 s = s.replace(rel, fb + rel, 1)
             else:
                 s = s.replace("</main>", fb + "</main>", 1)
-        if slug in GUIDES:
-            g = '<!--guide--><section class="guide">' + GUIDES[slug] + '</section><!--/guide-->'
-            s = s.replace('<div class="faq-block">', g + '<div class="faq-block">', 1) if '<div class="faq-block">' in s else s
+        if KO and b not in SKIP_CHROME and not is_course:
+            cb = courses_block(slug)
+            if cb:
+                s = s.replace("</main>", cb + "</main>", 1)
+        is_calc = b not in SKIP_CHROME and not is_course
+        if is_calc and ADSENSE:
+            a1, a2 = ad_slot(1), ad_slot(2)
+            if a1:
+                if "<!--/fb-->" in s:
+                    s = s.replace("<!--/fb-->", "<!--/fb--><!--ad1-->" + a1 + "<!--/ad1-->", 1)
+                elif '<div class="faq-block">' in s:
+                    s = s.replace('<div class="faq-block">', "<!--ad1-->" + a1 + "<!--/ad1--><div class=\"faq-block\">", 1)
+            if a2:
+                s = s.replace("</main>", "<!--ad2-->" + a2 + "<!--/ad2--></main>", 1)
         s = re.sub(r"<!--hm-->.*?<!--/hm-->", "", s, flags=re.S)
         s = s.replace("</head>", "<!--hm--><script>(function(){try{var m=localStorage.getItem('mode');if(m&&m!=='auto')document.documentElement.setAttribute('data-theme',m)}catch(e){}})()</script><!--/hm--></head>", 1)
         s = re.sub(r"<!--cj-->.*?<!--/cj-->", "", s, flags=re.S)
@@ -1126,8 +1392,9 @@ def refresh_existing():
         open(fn, "w", encoding="utf-8").write(s)
 
 def sitemap():
-    pages = ["", "about.html", "terms.html", "privacy.html"] + [s + ".html" for s, *_ in REG] + EN_PAGES
-    body = "".join(f"<url><loc>{SITE}/{p}</loc></url>" for p in pages)
+    pages = (["", "about.html", "terms.html", "privacy.html"] + [s + ".html" for s, *_ in REG]
+             + [c[0] + ".html" for c in COURSES] + ["saju-tarot/"] + EN_PAGES)
+    body = "".join(f"<url><loc>{SITE}/{p}</loc><lastmod>{BUILD_DATE}</lastmod></url>" for p in pages)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>')
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     ads = os.path.join(OUT, "ads.txt")
@@ -1141,13 +1408,21 @@ def css():
     for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "google*.html")):  # Search Console ownership files
         shutil.copy(f, os.path.join(OUT, os.path.basename(f)))
     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css"), os.path.join(OUT, "style.css"))
+    if STR["lang"] == "ko":
+        src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "saju-tarot")
+        dst = os.path.join(OUT, "saju-tarot")
+        if os.path.isdir(src):
+            os.makedirs(dst, exist_ok=True)
+            for f in glob.glob(os.path.join(src, "*")):
+                if os.path.isfile(f): shutil.copy(f, os.path.join(dst, os.path.basename(f)))
 
 if __name__ == "__main__":
     import sys, build_en
     ALT.update((set(build_en.slugs()) & {s for s, *_ in REG}) - {"overtime"})
     ALT.add("index")
     for t in TOOLS: render_tool(t)
-    render_index(); static_pages(); challenge_page(); custom_pages(); refresh_existing(); inject_common(); css()
+    render_index(); static_pages(); challenge_page(); custom_pages(); cheongyak_page(); render_courses(); not_found_page()
+    refresh_existing(); inject_common(); css()
     en_n = build_en.run(sys.modules[__name__], None, ALT)
     sitemap()
     print(en_n, "English tools generated; hreflang pairs:", len(ALT))
